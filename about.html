@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>About — Celestial Big Three | Free Sun, Moon &amp; Rising Calculator</title>
+<meta name="description" content="What Celestial Big Three is, how the astronomy works, and the honest limits of the calculator — a privacy-first astrology tool that runs entirely in your browser." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (this file: canonical + og:url; also robots.txt,
+  sitemap.xml and the other pages). See README.md → "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/about" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="About — Celestial Big Three" />
+<meta property="og:description" content="What Celestial Big Three is, how the astronomy works, and the honest limits of the calculator — a privacy-first astrology tool that runs entirely in your browser." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/about" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="About — Celestial Big Three" />
+<meta name="twitter:description" content="What Celestial Big Three is, how the astronomy works, and the honest limits of the calculator — a privacy-first astrology tool that runs entirely in your browser." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<link rel="preload" href="fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <p class="eyebrow">About</p>
+        <h1>The Story Behind <span class="grad-text">Your Big Three</span></h1>
+        <p class="subheading">
+          Celestial Big Three is a free, privacy-first astrology calculator. It reads your birth
+          details, computes your Sun, Moon and Rising signs plus a full natal chart — and never
+          sends any of it to a server.
+        </p>
+      </div>
+
+      <div class="glass legal-card">
+        <div class="legal-body">
+          <h2>What this site is</h2>
+          <p>
+            Celestial Big Three started with a simple observation: most people know their Sun sign,
+            far fewer know their Moon and Rising signs, and the calculators that reveal all three
+            often ask you to hand over your birth data to a stranger's database first. This site
+            takes the opposite approach. Everything you type stays in your browser, the astronomy
+            runs as plain JavaScript on your own device, and the only thing that ever leaves the
+            page is an occasional city-name lookup — and even that carries no birth information.
+          </p>
+          <p>
+            The result is a calculator that works the same way offline as online (once the page has
+            loaded), on any device, with no account, no sign-up and no waiting. You can compute a
+            chart in ten seconds, save up to five profiles for family and friends in your browser's
+            local storage, and share your results with a link or a download card whenever you feel
+            like it.
+          </p>
+
+          <h2>What you can do here</h2>
+          <p>
+            The <a href="/">calculator</a> covers far more than the Big Three. Beyond your
+            Sun, Moon and Rising signs with exact degrees, it maps the full natal chart — ten
+            planets plus North Node, Chiron, Lilith, the Part of Fortune and the Vertex — across
+            three house systems, flags retrograde motion, draws the aspect grid and detects chart
+            patterns such as stelliums, grand trines, T-squares and yods. A separate synastry mode
+            compares two charts across five weighted compatibility scores, and the Share Studio
+            turns any result into a downloadable image or a six-second video. Each feature is
+            optional; a birth date alone already reveals your Sun and Moon signs.
+          </p>
+
+          <h2>How the astronomy works</h2>
+          <p>
+            Under the hood, this site is a small astronomical engine — no framework, no build step,
+            no external computation. The positions come from well-established low-precision
+            formulas that trade a fraction of an arcminute for the ability to run instantly,
+            anywhere:
+          </p>
+          <ul>
+            <li><strong>Sun</strong> — the standard low-precision solar series, accurate to under 0.01° of ecliptic longitude.</li>
+            <li><strong>Moon</strong> — a truncated ELP-2000 lunar theory, accurate to roughly 0.02°.</li>
+            <li><strong>Planets</strong> — Paul Schlyter's orbital elements with the major perturbation terms, the same model long used by hobbyist astronomy software.</li>
+            <li><strong>Chiron</strong> — a simplified linear-elements model, reliable for birth dates between 1900 and 2100 (outside that range the site tells you it is approximating).</li>
+            <li><strong>Houses &amp; Rising sign</strong> — computed from your exact birth time and coordinates, with Whole Sign, Equal House and Placidus systems (automatic polar fallback included).</li>
+            <li><strong>Time zones</strong> — your browser's IANA timezone database, including historical daylight-saving rules, so a birth time from 1975 uses the offset that actually applied then. Ambiguous times trigger a disambiguation prompt.</li>
+          </ul>
+          <p>
+            City lookups use the Open-Meteo geocoding API for places that are not in the built-in
+            list, and — as described on the <a href="/privacy">privacy page</a> — only the
+            place name is sent, never your birth date, time or name.
+          </p>
+
+          <h2>The honest limits</h2>
+          <p>
+            Astrology is a symbolic language, not a science. The content on this site is offered
+            for <strong>entertainment and self-reflection only</strong>; it is not scientifically
+            validated and should never replace medical, legal or financial advice. The
+            calculations themselves have limits too: the Rising sign and house cusps are only as
+            accurate as the birth time you provide (the Ascendant shifts roughly every two hours),
+            the Moon sign can change within a day, and small towns may be missing from the
+            geocoder — in which case the manual coordinate fields are your friend. None of this is
+            hidden from you inside the app; the results tell you when something is approximate.
+          </p>
+        </div>
+      </div>
+
+      <div class="edu-grid" style="margin-top:2.75rem">
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">✦</span>
+          <h3>Privacy-first by design</h3>
+          <p>Birth data is computed locally and never uploaded. No accounts, no cookies, no analytics, no tracking pixels. Your charts live in your browser and nowhere else.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">☉</span>
+          <h3>Real astronomical math</h3>
+          <p>Solar, lunar and planetary series with documented accuracy, retrograde detection and three house systems — not a lookup table of canned sign dates.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">℞</span>
+          <h3>Historical time-zone aware</h3>
+          <p>Born during a daylight-saving transition? The app detects ambiguous birth times and asks, using your browser's full IANA timezone history.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">⚔</span>
+          <h3>Synastry &amp; challenges</h3>
+          <p>Compare with anyone via shareable challenge links. Compatibility scores across romance, communication, trust, chemistry and long-term potential.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">▶</span>
+          <h3>Share Studio</h3>
+          <p>Downloadable result cards in square, story, wide and minimal-text formats, with themes, captions, an optional QR code and a six-second video export.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">★</span>
+          <h3>Free, forever</h3>
+          <p>No paywalls, no premium tier, no ads. The code is open under the MIT license — read it, fork it, self-host it.</p>
+        </article>
+      </div>
+
+      <section class="section" style="padding-top:clamp(3rem,6vw,4.5rem)" aria-labelledby="aboutFaqTitle">
+        <div class="container container--narrow" style="padding-inline:0">
+          <div class="section-head">
+            <p class="eyebrow">Questions</p>
+            <h2 id="aboutFaqTitle">About the Site</h2>
+          </div>
+          <div class="accordion" id="faqAccordion">
+            <div class="acc-item">
+              <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="abfaq1" id="abfaq1btn">
+                <span>Is it really free?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+              <div class="acc-panel" id="abfaq1" role="region" aria-labelledby="abfaq1btn" hidden>
+                <p>Yes — every feature on the site, from the full natal chart to video export, is free. There is no premium tier, no advertising and no account system that could change that.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="abfaq2" id="abfaq2btn">
+                <span>Do I need an account?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+              <div class="acc-panel" id="abfaq2" role="region" aria-labelledby="abfaq2btn" hidden>
+                <p>No. The site has no sign-up, no login and no email collection. Saved profiles are stored in your own browser's local storage, not on a server.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="abfaq3" id="abfaq3btn">
+                <span>Where is my data stored?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+              <div class="acc-panel" id="abfaq3" role="region" aria-labelledby="abfaq3btn" hidden>
+                <p>In your browser only. Profiles, your theme choice and city-lookup results live in <code>localStorage</code> on your device. Clearing them takes one click on the <a href="/privacy">privacy page</a>. Nothing is synced between devices — that is the trade-off for privacy.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="abfaq4" id="abfaq4btn">
+                <span>Does it work on phones and tablets?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+              <div class="acc-panel" id="abfaq4" role="region" aria-labelledby="abfaq4btn" hidden>
+                <p>Yes. The layout is responsive from small phones to wide desktops, and all features — including the Share Studio and video export — work on modern mobile browsers.</p>
+              </div>
+            </div>
+            <div class="acc-item">
+              <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="abfaq5" id="abfaq5btn">
+                <span>Is astrology scientific?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+              <div class="acc-panel" id="abfaq5" role="region" aria-labelledby="abfaq5btn" hidden>
+                <p>No. The astronomy behind the chart positions is genuine and carefully computed, but the interpretive layer — what a Sun in Scorpio "means" — is a symbolic tradition, not science. We say so plainly on the <a href="/terms">terms page</a> and in the site footer.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Ready when you are</h2>
+        <p>Your Big Three takes about ten seconds to compute — and your birth details never leave this browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html#calculator"><span aria-hidden="true">✦</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/privacy"><span aria-hidden="true">✧</span> How your data stays private</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about" aria-current="page">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="page.js" defer></script>
+</body>
+</html>

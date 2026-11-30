@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contact Us — Celestial Big Three</title>
+<meta name="description" content="Get in touch about Celestial Big Three — feedback, bug reports, feature ideas and privacy questions." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (this file: canonical + og:url; also robots.txt,
+  sitemap.xml and the other pages). See README.md → "SEO configuration".
+  ALSO: replace the contact email below (search for YOUR-DOMAIN.com in the
+  body) with your real address before launch.
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/contact" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Contact Us — Celestial Big Three" />
+<meta property="og:description" content="Get in touch about Celestial Big Three — feedback, bug reports, feature ideas and privacy questions." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/contact" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Contact Us — Celestial Big Three" />
+<meta name="twitter:description" content="Get in touch about Celestial Big Three — feedback, bug reports, feature ideas and privacy questions." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<link rel="preload" href="fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact" aria-current="page">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <p class="eyebrow">Contact</p>
+        <h1>Say Hello to the <span class="grad-text">Universe</span> (Or Just to Us)</h1>
+        <p class="subheading">
+          Feedback, bug reports, feature ideas, privacy questions — everything lands in the same
+          inbox and gets read. The site has no contact form, because a form would need a server,
+          and the whole point of this project is that your data never touches one.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">✉</span>
+          <h2>Email</h2>
+          <p>The fastest way to reach the site owner directly — questions, feedback, or anything else.</p>
+          <!-- PLACEHOLDER: replace hello@YOUR-DOMAIN.com with your real contact
+               address before launch (same convention as YOUR-DOMAIN.com elsewhere). -->
+          <a class="contact-mail" href="mailto:hello@YOUR-DOMAIN.com">hello@YOUR-DOMAIN.com</a>
+          <p class="muted" style="font-size:.8rem">Replies are best-effort — this is a hobby project, but your message will be read, usually within a week.</p>
+        </article>
+
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">℞</span>
+          <h2>Bug reports</h2>
+          <p>Something looked wrong? Include what helps us reproduce it:</p>
+          <ul style="margin:.4rem 0 0;padding-left:1.2rem;font-size:.9rem;color:var(--text-muted);line-height:1.7">
+            <li>Your browser and device (e.g. Firefox 130, Android)</li>
+            <li>What you entered and what you expected vs. what you saw</li>
+            <li>A screenshot if possible</li>
+          </ul>
+          <p class="muted" style="font-size:.8rem;margin-top:.7rem">You never need to include real birth details — any sample date reproduces layout or calculation issues.</p>
+        </article>
+
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">✦</span>
+          <h2>Ideas &amp; feature requests</h2>
+          <p>
+            House-system debates, extra chart points, new Share Studio themes, translations —
+            suggestions shape the roadmap. If an idea fits the site's one rule (everything stays
+            local and private), it is genuinely welcome.
+          </p>
+        </article>
+
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">✧</span>
+          <h2>Privacy questions</h2>
+          <p>
+            Data questions are answered on the <a href="/privacy" style="color:var(--primary)">privacy
+            policy page</a> — including exactly which third-party services are contacted and how to
+            delete all locally saved data in one click. Anything it doesn't cover, email us.
+          </p>
+        </article>
+      </div>
+
+      <div class="glass legal-card" style="margin-top:2.75rem">
+        <div class="legal-body">
+          <h2>Before you write</h2>
+          <p>
+            A few things worth knowing, because they shape what we can help with: we have no
+            access to your calculations or saved profiles — the site is designed so that even we
+            can't see them — so if something looks wrong, a screenshot in your email genuinely
+            helps. Deleted profiles cannot be recovered by anyone, since they never existed on a
+            server. And if your question is about the accuracy of a chart, the
+            <a href="/about">about page</a> documents exactly which formulas are used and how
+            precise they are.
+          </p>
+          <p>
+            For a quick answer, the <a href="index.html#faq">FAQ on the calculator page</a> covers
+            the most common questions about the Big Three, birth times and compatibility scoring.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>In the meantime</h2>
+        <p>The stars don't take appointments, but the calculator is always open.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html#calculator"><span aria-hidden="true">✦</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/about"><span aria-hidden="true">★</span> Learn about the site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact" aria-current="page">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="page.js" defer></script>
+</body>
+</html>

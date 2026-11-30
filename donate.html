@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Donate — Keep Celestial Big Three Free</title>
+<meta name="description" content="Celestial Big Three is free, ad-free and account-free. If it helped you understand your chart, a donation of any size covers hosting, the domain and future work." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (this file: canonical + og:url; also robots.txt,
+  sitemap.xml and the other pages). See README.md → "SEO configuration".
+  ALSO: replace the two donation links in the body (search for
+  YOUR-DONATION-LINK) with your real payment links (Ko-fi, PayPal,
+  GitHub Sponsors, Stripe, …) before launch — same convention as the
+  contact email on contact.html.
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/donate" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Donate — Keep Celestial Big Three Free" />
+<meta property="og:description" content="Celestial Big Three is free, ad-free and account-free. If it helped you understand your chart, a donation of any size covers hosting, the domain and future work." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/donate" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Donate — Keep Celestial Big Three Free" />
+<meta name="twitter:description" content="Celestial Big Three is free, ad-free and account-free. If it helped you understand your chart, a donation of any size covers hosting, the domain and future work." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<link rel="preload" href="fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Celestial Big Three really free?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes — every feature on the site, from the full natal chart to the share studio, is free. There is no premium tier, no advertising and no account system, and donations do not change that." }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account to donate?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. This site has no accounts at all, and donations happen entirely on the external payment platform the link leads to. That platform never sees your birth data or your charts, because those never leave your browser." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does donating unlock anything?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No — and that is the point. Everything is already unlocked for everyone. Donations keep the site exactly as it is: independent, ad-free and free to use." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate" aria-current="page">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <p class="eyebrow">Donate</p>
+        <h1>Keep the <span class="grad-text">Stars</span> Free for Everyone</h1>
+        <p class="subheading">
+          The calculator has no ads, no accounts, no paywalls and nothing to sell — not even your
+          data, because your data never leaves your browser. Hosting a site and keeping a domain
+          alive costs real money, though. If your Big Three made you smile, or a chart you shared
+          started a good conversation, a contribution of any size keeps everything exactly as it is.
+        </p>
+      </div>
+
+      <div class="donate-grid">
+        <article class="glass donate-card">
+          <span class="edu-icon" aria-hidden="true">✦</span>
+          <h2>One-time support</h2>
+          <p class="donate-figure">Any amount</p>
+          <p>A single thank-you, no strings attached. Every contribution goes straight to the boring but essential stuff: hosting, the domain, and the coffee that fuels the astronomy code.</p>
+          <!-- PLACEHOLDER: replace with your real one-time donation link
+               (Ko-fi, PayPal, Stripe payment link, …) before launch. -->
+          <a class="btn btn-primary" href="https://YOUR-DONATION-LINK.example/" rel="nofollow noopener" target="_blank"><span aria-hidden="true">✦</span> Donate once</a>
+        </article>
+
+        <article class="glass donate-card">
+          <span class="edu-icon" aria-hidden="true">★</span>
+          <h2>Ongoing support</h2>
+          <p class="donate-figure">Monthly</p>
+          <p>A small recurring contribution is the most useful kind. It makes hosting predictable and lets improvements land steadily — new chart points, share themes, translations — instead of in bursts.</p>
+          <!-- PLACEHOLDER: replace with your real recurring donation link
+               (GitHub Sponsors, Ko-fi memberships, Patreon, …) before launch. -->
+          <a class="btn btn-primary" href="https://YOUR-DONATION-LINK.example/" rel="nofollow noopener" target="_blank"><span aria-hidden="true">★</span> Become a supporter</a>
+        </article>
+
+        <article class="glass donate-card">
+          <span class="edu-icon" aria-hidden="true">✧</span>
+          <h2>Share instead</h2>
+          <p class="donate-figure">Free forever</p>
+          <p>If money isn't an option, sharing helps more than you'd think. Every share link encodes a full birth chart — send one to the friend who always asks which sign you are.</p>
+          <a class="btn btn-ghost" href="index.html#calculator"><span aria-hidden="true">✧</span> Open the calculator</a>
+        </article>
+      </div>
+
+      <div class="glass legal-card" style="margin-top:2.75rem">
+        <div class="legal-body">
+          <h2>Where contributions go</h2>
+          <p>
+            Donations support the project, never a business model. Concretely, that means:
+          </p>
+          <ul>
+            <li><strong>Infrastructure.</strong> Hosting on Cloudflare Pages and the yearly domain bill — the two fixed costs a site like this has.</li>
+            <li><strong>Independence.</strong> No advertising, no sponsored placements, no affiliate links. Donations are the only income the site can ever have, so there is nothing to sell — including you.</li>
+            <li><strong>Development time.</strong> Astronomy checks, new features, accessibility fixes and keeping every calculation running locally in your browser.</li>
+          </ul>
+          <p>
+            Donating is entirely optional. The calculator works identically for everyone, forever,
+            whether you contribute or not — and it always will.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,4rem);margin-bottom:1.5rem">
+        <h2>Donation questions</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="dfaq1" id="dfaq1btn">
+            <span>Is Celestial Big Three really free?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="dfaq1" role="region" aria-labelledby="dfaq1btn" hidden>
+            <p>Yes — every feature on the site, from the full natal chart to the share studio, is free. There is no premium tier, no advertising and no account system, and donations do not change that.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="dfaq2" id="dfaq2btn">
+            <span>Do I need an account to donate?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="dfaq2" role="region" aria-labelledby="dfaq2btn" hidden>
+            <p>No. This site has no accounts at all, and donations happen entirely on the external payment platform the link leads to. That platform never sees your birth data or your charts, because those never leave your browser.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="dfaq3" id="dfaq3btn">
+            <span>Does donating unlock anything?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="dfaq3" role="region" aria-labelledby="dfaq3btn" hidden>
+            <p>No — and that is the point. Everything is already unlocked for everyone. Donations keep the site exactly as it is: independent, ad-free and free to use.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Back to the stars</h2>
+        <p>The best thing this site can give you is a chart worth reading. Start there.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="index.html#calculator"><span aria-hidden="true">✦</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/about"><span aria-hidden="true">★</span> Learn about the site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate" aria-current="page">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="page.js" defer></script>
+</body>
+</html>

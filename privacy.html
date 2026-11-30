@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — Celestial Big Three</title>
+<meta name="description" content="What data Celestial Big Three stores on your device, which third-party services it contacts, and how to delete everything — no accounts, no analytics, no tracking." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (this file: canonical + og:url; also robots.txt,
+  sitemap.xml and the other pages). See README.md → "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/privacy" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Privacy Policy — Celestial Big Three" />
+<meta property="og:description" content="What data Celestial Big Three stores on your device, which third-party services it contacts, and how to delete everything — no accounts, no analytics, no tracking." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/privacy" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Privacy Policy — Celestial Big Three" />
+<meta name="twitter:description" content="What data Celestial Big Three stores on your device, which third-party services it contacts, and how to delete everything — no accounts, no analytics, no tracking." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<link rel="preload" href="fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <p class="eyebrow">Privacy</p>
+        <h1>Privacy <span class="grad-text">Policy</span></h1>
+        <p class="subheading">
+          The short version: your birth details are computed in your browser and never uploaded.
+          This page explains exactly what is stored where, which services the site talks to, and
+          how to erase everything.
+        </p>
+      </div>
+
+      <div class="glass legal-card">
+        <div class="legal-meta">
+          <span><strong style="color:var(--text)">Last updated:</strong> November 20, 2026</span>
+          <span>Applies to Celestial Big Three and all its pages</span>
+        </div>
+
+        <div class="legal-callout">
+          <span class="legal-callout-icon" aria-hidden="true">✦</span>
+          <p><strong>The one-paragraph summary.</strong> This site has no backend, no database and
+          no accounts. Your name, birth date, birth time and birthplace are processed entirely in
+          your browser and are never transmitted to us — we could not see them if we wanted to.
+          Three third-party services are used for specific, limited purposes (fonts, city
+          lookups, QR codes); none of them receives your birth data except as described below.
+          Everything the site saves lives in your browser's local storage and can be erased with
+          one click.</p>
+        </div>
+
+        <div class="legal-body">
+          <h2>What we never collect</h2>
+          <p>Celestial Big Three does not collect, store or transmit any of the following:</p>
+          <ul>
+            <li>Your name, birth date, birth time or birthplace — these never leave your device.</li>
+            <li>Email addresses, contact details or account credentials — there are no accounts.</li>
+            <li>Cookies, analytics, advertising or tracking pixels — the site sets none.</li>
+            <li>Behavioural profiles, fingerprints or cross-site identifiers.</li>
+          </ul>
+          <p>
+            Like every website, the hosting layer (Cloudflare) technically processes standard
+            request metadata — such as your IP address, user agent and timestamps — to deliver
+            the page and protect against abuse. That processing is performed by Cloudflare under
+            their own infrastructure and policies, and is not accessible to, or controllable by,
+            this site beyond standard hosting configuration.
+          </p>
+
+          <h2>What stays on your device</h2>
+          <p>
+            The site uses your browser's <code>localStorage</code> to remember your preferences
+            and saved charts. This data is stored on your device only, is never synced to any
+            server, and is readable only by this site in this browser. Three keys are used:
+          </p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr><th>Storage key</th><th>What it holds</th><th>When it is written</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>cbt_profiles_v2</code></td>
+                  <td>Up to five saved profiles: name, birth date, birth time, birthplace and coordinates.</td>
+                  <td>When you press "Save Profile".</td>
+                </tr>
+                <tr>
+                  <td><code>cbt_theme_v2</code></td>
+                  <td>Your dark or light theme choice.</td>
+                  <td>When you toggle the theme.</td>
+                </tr>
+                <tr>
+                  <td><code>cbt_geo_cache_v1</code></td>
+                  <td>A cache of city-name → coordinates lookups, so repeat searches stay offline and fast.</td>
+                  <td>When you search for a city.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Private/incognito windows typically discard this data when closed. Different browsers
+            and devices keep separate copies — data does not follow you across them by design.
+          </p>
+
+          <h2>Third-party services</h2>
+          <p>
+            The site deliberately uses only three external services. All are free, keyless and
+            require no account. Here is precisely what each one receives:
+          </p>
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr><th>Service</th><th>When it is used</th><th>What it receives</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Google Fonts</td>
+                  <td>Every page load, to render the site's typography (Cormorant Garamond, Inter).</td>
+                  <td>Standard font-file requests from your browser — your IP address and usual request headers, as with loading any web resource. No birth data. See <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google's privacy policy</a>.</td>
+                </tr>
+                <tr>
+                  <td>Open-Meteo Geocoding</td>
+                  <td>When you type a birthplace that is not in the built-in city list.</td>
+                  <td><strong>Only the place name you typed.</strong> No birth date, birth time or name is ever included. See <a href="https://open-meteo.com" rel="noopener noreferrer" target="_blank">open-meteo.com</a>.</td>
+                </tr>
+                <tr>
+                  <td>qrserver.com API</td>
+                  <td>When the Share Studio draws a QR code onto a downloadable share card.</td>
+                  <td>The share URL, to render it as a QR image — see the warning about share links below. You can avoid this by downloading the "Minimal text" format. If the service is unreachable, the card falls back to a plain-text link. See <a href="https://goqr.me" rel="noopener noreferrer" target="_blank">goqr.me</a>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Share and challenge links</h2>
+          <p>
+            Shareable and challenge links work by encoding the relevant birth details
+            (name if given, birth date, birth time, birthplace) directly into the URL itself.
+            That is what lets a link re-create the calculation on another device without any
+            server involvement. Two consequences follow:
+          </p>
+          <ul>
+            <li><strong>Only share links with people you trust.</strong> Anyone who has the link can read the birth data in it.</li>
+            <li><strong>Rendering a QR code sends the share URL</strong> to the qrserver.com API to be drawn as an image. If you would rather that request never happen, use the "Minimal text" download format or copy the link as plain text instead.</li>
+          </ul>
+          <p>
+            On the homepage, share-link URLs automatically canonicalize to the clean homepage
+            address, so search engines index one URL rather than every shared variant.
+          </p>
+
+          <h2>Deleting your data</h2>
+          <p>
+            You can erase everything the site has stored in this browser at any time — either
+            with the button below (same as the one on the homepage) or by clearing site data in
+            your browser settings (typically under Privacy → Site data / Clear browsing data).
+          </p>
+          <button class="btn btn-ghost" type="button" id="clearDataBtn">Clear all saved data</button>
+          <span class="clear-note" id="clearDataNote" hidden></span>
+
+          <h2>Children's privacy</h2>
+          <p>
+            This site is a general-audience tool and is not directed at children under 13 (or the
+            equivalent age in your jurisdiction). Because no personal data is collected or stored
+            server-side, no such data is knowingly collected from anyone, including children.
+          </p>
+
+          <h2>Your rights</h2>
+          <p>
+            Depending on where you live, you may have rights over personal data — such as access,
+            correction, deletion or portability — under laws like the GDPR or CCPA. Because this
+            site holds no personal data on any server, there is nothing for us to export, correct
+            or delete beyond what your own browser stores, and the section above covers that in
+            full. If you believe we have processed personal data of yours in error, write to us
+            via the <a href="/contact">contact page</a> and we will respond promptly.
+          </p>
+
+          <h2>Security</h2>
+          <p>
+            Because birth data is never uploaded, there is no server-side store of it to breach.
+            The site is served over HTTPS (enforced by its hosting configuration and a
+            strict content-security policy that restricts which external services the page may
+            contact at all). No payments, no passwords and no secrets are involved anywhere in
+            the product.
+          </p>
+
+          <h2>Changes to this policy</h2>
+          <p>
+            If the site's data practices ever change — for example, if an account system or
+            analytics were ever introduced — this policy will be updated with a new "last
+            updated" date, and material changes will be described on the homepage. The current
+            architecture (all-local computation, the three services listed above) is the only
+            model this policy covers.
+          </p>
+
+          <h2>How to reach us</h2>
+          <p>
+            Questions about this policy are welcome — see the <a href="/contact">contact
+            page</a> for the fastest ways to get an answer.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy" aria-current="page">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="page.js" defer></script>
+</body>
+</html>

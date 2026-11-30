@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Learn Astrology: The Big Three, Signs &amp; Placements</title>
+<meta name="description" content="Guides to the Big Three: every Sun sign explained with dates, element and ruler - plus how Sun, Moon and Rising work together. Free and private." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/learn/" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Learn Astrology: The Big Three, Signs &amp; Placements" />
+<meta property="og:description" content="Guides to the Big Three: every Sun sign explained with dates, element and ruler - plus how Sun, Moon and Rising work together. Free and private." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/learn/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Learn Astrology: The Big Three, Signs &amp; Placements" />
+<meta name="twitter:description" content="Guides to the Big Three: every Sun sign explained with dates, element and ruler - plus how Sun, Moon and Rising work together. Free and private." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://celestial-big-three.pages.dev/learn/"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is the difference between the Sun, Moon and Rising sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Sun sign is your core identity, the Moon sign is your emotional inner world, and the Rising sign (Ascendant) is the first impression you make - the lens the whole chart is read through. Together they are called the Big Three, and the calculator computes all three from your birth date, time and place."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which sign matters most?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most astrologers read the Big Three as a team rather than a ranking. The Sun carries your core identity, but the Rising sign sets the stage and the Moon explains what everything feels like from the inside. Any of them can dominate a chart, which is why a full calculation beats a magazine quiz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this astrology library free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes - every guide on this site is free, with no account and no advertising. The guides sit next to the calculator they describe, so you can read about a placement and then compute your own in the same visit. Everything runs locally in your browser."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Learn</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <p class="eyebrow">Learn</p>
+        <h1>Astrology, <span class="grad-text">Explained Properly</span></h1>
+        <p class="subheading">
+          Original guides to the Big Three - the Sun, Moon and Rising signs that anchor every
+          birth chart. Each placement page pairs with the calculator that computes it, so reading
+          and calculating happen in the same breath. No paywalls, no accounts, no borrowed content:
+          every guide is written for this site and checked against the same astronomy data the
+          calculator uses.
+        </p>
+      </div>
+
+      <div class="glass legal-card">
+        <div class="legal-body">
+          <h2>Start here: the Big Three in one paragraph</h2>
+          <p>
+            Your <strong>Sun sign</strong> is your core identity - the self you are growing into.
+            Your <strong>Moon sign</strong> is your emotional inner world, the private weather that
+            decides how everything lands. Your <strong>Rising sign</strong> (or Ascendant) is the
+            lens: the first impression you make and the doorway the rest of your chart is read
+            through. The Sun needs only your birth date; the Moon and Rising need your birth time
+            and place, which is why a real calculation beats any quiz.
+          </p>
+          <p>
+            Ready when you are: <a href="/#calculator">open the calculator</a> and compute your own
+            Big Three in seconds - or browse the Sun guides below first.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:0">
+        <h2>The twelve Sun signs</h2>
+        <p class="subheading">Dates, elements, rulers and honest personality reads - one guide per sign.</p>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem;margin-top:2rem">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♈</span>
+          <h2>Sun in Aries</h2>
+          <p><strong>March 21 - April 19</strong> &middot; Fire &middot; ruled by Mars<br />
+          The Bold Initiator: bold, independent at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-aries/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♉</span>
+          <h2>Sun in Taurus</h2>
+          <p><strong>April 20 - May 20</strong> &middot; Earth &middot; ruled by Venus<br />
+          The Quiet Builder: grounded, loyal at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-taurus/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♊</span>
+          <h2>Sun in Gemini</h2>
+          <p><strong>May 21 - June 20</strong> &middot; Air &middot; ruled by Mercury<br />
+          The Curious Connector: curious, social at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-gemini/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♋</span>
+          <h2>Sun in Cancer</h2>
+          <p><strong>June 21 - July 22</strong> &middot; Water &middot; ruled by Moon<br />
+          The Keeper of Home: sensitive, protective at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-cancer/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♌</span>
+          <h2>Sun in Leo</h2>
+          <p><strong>July 23 - August 22</strong> &middot; Fire &middot; ruled by Sun<br />
+          The Radiant Heart: expressive, warm at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-leo/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♍</span>
+          <h2>Sun in Virgo</h2>
+          <p><strong>August 23 - September 22</strong> &middot; Earth &middot; ruled by Mercury<br />
+          The Precise Craftsman: analytical, practical at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-virgo/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♎</span>
+          <h2>Sun in Libra</h2>
+          <p><strong>September 23 - October 22</strong> &middot; Air &middot; ruled by Venus<br />
+          The Fair Diplomat: balanced, diplomatic at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-libra/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♏</span>
+          <h2>Sun in Scorpio</h2>
+          <p><strong>October 23 - November 21</strong> &middot; Water &middot; ruled by Mars / Pluto<br />
+          The Deep Diver: intense, private at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-scorpio/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♀</span>
+          <h2>Sun in Sagittarius</h2>
+          <p><strong>November 22 - December 21</strong> &middot; Fire &middot; ruled by Jupiter<br />
+          The Free Explorer: adventurous, optimistic at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-sagittarius/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♁</span>
+          <h2>Sun in Capricorn</h2>
+          <p><strong>December 22 - January 19</strong> &middot; Earth &middot; ruled by Saturn<br />
+          The Patient Climber: ambitious, disciplined at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-capricorn/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♂</span>
+          <h2>Sun in Aquarius</h2>
+          <p><strong>January 20 - February 18</strong> &middot; Air &middot; ruled by Saturn / Uranus<br />
+          The Future Thinker: original, independent at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-aquarius/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">♃</span>
+          <h2>Sun in Pisces</h2>
+          <p><strong>February 19 - March 20</strong> &middot; Water &middot; ruled by Jupiter / Neptune<br />
+          The Dreaming Empath: empathetic, imaginative at the core.</p>
+          <a class="btn btn-ghost" href="/learn/sun-in-pisces/">Read the guide</a>
+        </article>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:0">
+        <h2>In-depth guides</h2>
+        <p class="subheading">Cornerstone and placement guides - each about a 9-minute read, with sources, tables and a worked method.</p>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem;margin-top:2rem">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>What Is the Big Three?</h2>
+          <p>The cornerstone guide: what the Sun, Moon and Rising each describe, and why the blend matters.</p>
+          <a class="btn btn-ghost" href="/learn/big-three-explained/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>How to Read Your Birth Chart</h2>
+          <p>Planets, signs, houses and aspects in a calm, five-step reading order for beginners.</p>
+          <a class="btn btn-ghost" href="/learn/how-to-read-your-birth-chart/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>Moon Sign Meaning</h2>
+          <p>Instinct, comfort and emotional needs - the fastest-moving member of your Big Three.</p>
+          <a class="btn btn-ghost" href="/learn/moon-sign-meaning/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#8599;</span>
+          <h2>Rising Sign (Ascendant)</h2>
+          <p>The lens everything passes through - and why exact birth time decides it.</p>
+          <a class="btn btn-ghost" href="/learn/rising-sign-meaning/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9670;</span>
+          <h2>Sun, Moon &amp; Rising Combinations</h2>
+          <p>How three signs blend into one person - with worked examples you can imitate.</p>
+          <a class="btn btn-ghost" href="/learn/sun-moon-rising-combinations/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9829;</span>
+          <h2>Big Three Compatibility</h2>
+          <p>Synastry beyond sun signs: the Moon-Moon, Sun-Sun and Rising-Rising conversations.</p>
+          <a class="btn btn-ghost" href="/learn/big-three-compatibility/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9792;</span>
+          <h2>Venus Sign Meaning</h2>
+          <p>Your love style: attraction, affection and what makes romance feel right.</p>
+          <a class="btn btn-ghost" href="/learn/venus-sign-meaning/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9738;</span>
+          <h2>North Node Meaning</h2>
+          <p>Your direction of growth - and the South Node habits you default to.</p>
+          <a class="btn btn-ghost" href="/learn/north-node-meaning/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9711;</span>
+          <h2>No Birth Time?</h2>
+          <p>What your chart can still tell you without a birth time - and how to bracket the rest.</p>
+          <a class="btn btn-ghost" href="/learn/birth-time-unknown/">Read the guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9733;</span>
+          <h2>Tropical vs Sidereal</h2>
+          <p>Precession, the "13th sign" headlines, and why your tropical sign stays put.</p>
+          <a class="btn btn-ghost" href="/learn/tropical-vs-sidereal/">Read the guide</a>
+        </article>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Questions about the Big Three</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="hub1" id="hub1btn">
+            <span>What is the difference between the Sun, Moon and Rising sign?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="hub1" role="region" aria-labelledby="hub1btn" hidden>
+            <p>The Sun sign is your core identity, the Moon sign is your emotional inner world, and the Rising sign (Ascendant) is the first impression you make - the lens the whole chart is read through. Together they are called the Big Three, and the calculator computes all three from your birth date, time and place.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="hub2" id="hub2btn">
+            <span>Which sign matters most?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="hub2" role="region" aria-labelledby="hub2btn" hidden>
+            <p>Most astrologers read the Big Three as a team rather than a ranking. The Sun carries your core identity, but the Rising sign sets the stage and the Moon explains what everything feels like from the inside. Any of them can dominate a chart, which is why a full calculation beats a magazine quiz.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="hub3" id="hub3btn">
+            <span>Is this astrology library free?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="hub3" role="region" aria-labelledby="hub3btn" hidden>
+            <p>Yes - every guide on this site is free, with no account and no advertising. The guides sit next to the calculator they describe, so you can read about a placement and then compute your own in the same visit. Everything runs locally in your browser.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass legal-card" style="margin-top:2.75rem">
+        <div class="legal-body">
+          <h2>Coming next in this library</h2>
+          <p>
+            This hub grows in clusters: the cornerstone <strong>Big Three</strong> guides and the
+            placement guides for the <strong>Moon</strong>, the <strong>Rising sign</strong>,
+            <strong>Venus</strong> and the <strong>North Node</strong> are live above. Next come
+            the remaining personal planets (Mercury and Mars), a houses deep-dive and per-sign
+            Rising guides. Guides are published when they are genuinely useful, not on a
+            content-farm schedule - quality over volume is the whole editorial policy.
+          </p>
+        </div>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Compute while you read</h2>
+        <p>Every guide on this page describes something the calculator can show you exactly - Sun, Moon, Rising and the full chart wheel.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/about"><span aria-hidden="true">&#9733;</span> How the astronomy works</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/page.js" defer></script>
+</body>
+</html>

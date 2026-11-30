@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Celebrity Big Three Match — Find Your Famous Charts</title>
+<meta name="description" content="Match your Sun, Moon and Rising against a database of famous charts, see how rare your combination is, and meet the people who share it." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/celebrity-match" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Celebrity Big Three Match — Find Your Famous Charts" />
+<meta property="og:description" content="Match your Sun, Moon and Rising against a database of famous charts, see how rare your combination is, and meet the people who share it." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/celebrity-match" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/celebrity-match.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celebrity Big Three Match — Celestial Big Three free astrology calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Celebrity Big Three Match — Find Your Famous Charts" />
+<meta name="twitter:description" content="Match your Sun, Moon and Rising against a database of famous charts, see how rare your combination is, and meet the people who share it." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/celebrity-match.png" />
+<meta name="twitter:image:alt" content="Celebrity Big Three Match — Celestial Big Three free astrology calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Celestial Big Three \u2014 Celebrity Big Three Match",
+  "url": "https://celestial-big-three.pages.dev/celebrity-match",
+  "description": "Match your Sun, Moon and Rising against a database of famous charts, see how rare your combination is, and meet the people who share it.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Requires a modern browser with ECMAScript 2017 support.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://celestial-big-three.pages.dev/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Celebrity Big Three Match",
+      "item": "https://celestial-big-three.pages.dev/celebrity-match"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How accurate are the celebrity birth times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dates are reliable for everyone listed; times vary from record-certified to press-quoted, and reference collections grade them accordingly. Rising-sign matches inherit that uncertainty \u2014 treat a two-of-three match as strong even without the Rising comparison."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I mostly get two-of-three matches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Because full Big Three matches are genuinely rare \u2014 that is the point of the rarity meter. A three-of-three match means date, time and place all conspired to reproduce your sky, which for most combinations happens for roughly one person in many tens of thousands."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I search by profession?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The matcher orders by score, and each card names the person's craft \u2014 scan for your field. The full app's celebrity section adds the same matching on top of your computed chart, so you can explore combinations freely."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my combination Legendary but I still get matches?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rarity is a population estimate; the database is a curated sample of notable people, not the population. Both can be true: one in tens of thousands share your Big Three, and several of them happen to be famous."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-tool="celebrity">
+<noscript><div class="noscript-banner">These calculators require JavaScript — the astronomy runs locally in your browser.</div></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Celebrity Big Three Match</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,2.75rem)">
+        <p class="eyebrow">Celebrity charts · rarity estimate</p>
+        <h1>Celebrity Big Three <span class="grad-text">Match</span></h1>
+        <p class="subheading">
+          Pick your Sun, Moon and Rising and meet the famous charts that share them — with a rarity estimate that says how uncommon your combination actually is.
+        </p>
+      </div>
+
+      <form id="tc-form" class="glass calc-card" novalidate>
+        <div class="calc-head">
+          <h2>Your Big Three</h2>
+          <p>Sun and Moon are required; adding your Rising sign sharpens the matches dramatically.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field" data-field="tc-sun">
+            <label for="tc-sun">Sun Sign <span class="req" aria-hidden="true">*</span></label>
+            <select id="tc-sun" class="t-signs"></select>
+          </div>
+          <div class="field" data-field="tc-moon">
+            <label for="tc-moon">Moon Sign <span class="req" aria-hidden="true">*</span></label>
+            <select id="tc-moon" class="t-signs"></select>
+          </div>
+          <div class="field" data-field="tc-rising">
+            <label for="tc-rising">Rising Sign <span class="opt">optional</span></label>
+            <select id="tc-rising" class="t-signs" data-any="1"></select>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary btn-lg"><span class="btn-icon" aria-hidden="true">&#9733;</span><span class="btn-label">Find my famous matches</span><span class="spinner" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <p class="t-status" id="tc-status" role="status" hidden></p>
+      <div id="tc-result" hidden></div>
+
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>How the matching works</h2>
+          <p>Every celebrity entry stores a full Big Three derived from published birth records: date, a birth time where one is reliably documented, and place. The matcher scores each entry against your selection — one point per matching placement — and returns everyone scoring two or three. Adding a Rising sign sharpens the matches dramatically: the Ascendant is the fastest of the three, so a shared Rising sign is genuinely meaningful, while date-only matches remain broad.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Where the rarity number comes from</h2>
+          <p>Your combination's rarity is estimated from observed frequencies: Sun signs from the seasonal distribution of births (late-July births outnumber early-March ones by a few percent in most datasets), Moon and Rising treated as near-uniform. The product gives a one-in-N estimate and a tier from Common through Uncommon, Rare and Epic to Legendary. It is a model, not a census — treat it as a fun, honest order of magnitude rather than a certified statistic.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Meeting your matches</h2>
+          <p>Read matches as mirrors, not mandates: a physicist with your Big Three says something about how that blend looks when it succeeds at that craft — not that you should take up physics. The note field names what each person is known for, so you can compare craft against combination. And when a match is only two-of-three, the differing placement is often the interesting part: same elements, different lens.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Celebrity Big Three Match: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq1" id="tq1btn">
+            <span>How accurate are the celebrity birth times?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq1" role="region" aria-labelledby="tq1btn" hidden>
+            <p>Dates are reliable for everyone listed; times vary from record-certified to press-quoted, and reference collections grade them accordingly. Rising-sign matches inherit that uncertainty — treat a two-of-three match as strong even without the Rising comparison.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq2" id="tq2btn">
+            <span>Why do I mostly get two-of-three matches?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq2" role="region" aria-labelledby="tq2btn" hidden>
+            <p>Because full Big Three matches are genuinely rare — that is the point of the rarity meter. A three-of-three match means date, time and place all conspired to reproduce your sky, which for most combinations happens for roughly one person in many tens of thousands.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq3" id="tq3btn">
+            <span>Can I search by profession?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq3" role="region" aria-labelledby="tq3btn" hidden>
+            <p>The matcher orders by score, and each card names the person's craft — scan for your field. The full app's celebrity section adds the same matching on top of your computed chart, so you can explore combinations freely.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq4" id="tq4btn">
+            <span>Why is my combination Legendary but I still get matches?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq4" role="region" aria-labelledby="tq4btn" hidden>
+            <p>Rarity is a population estimate; the database is a curated sample of notable people, not the population. Both can be true: one in tens of thousands share your Big Three, and several of them happen to be famous.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Continue with the other tools</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9829;</span>
+          <h2>Synastry Calculator</h2>
+          <p>Two charts compared across five scored categories.</p>
+          <a class="btn btn-ghost" href="/synastry-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>Sun Sign Calculator</h2>
+          <p>Date only — with cusp-day detection and the exact degree.</p>
+          <a class="btn btn-ghost" href="/sun-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>Moon Sign Calculator</h2>
+          <p>Date, time and city — with historical time zones and a sign-change warning.</p>
+          <a class="btn btn-ghost" href="/moon-sign-calculator">Open the tool</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Match against your own computed chart</h2>
+        <p>Run your full birth details in the app and the celebrity matcher, rarity meter and pattern detector light up automatically.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the full calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Browse the Learn hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/astro-core.js" defer></script>
+<script src="/page.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

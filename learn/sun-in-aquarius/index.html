@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sun in Aquarius — Dates, Traits &amp; Meaning</title>
+<meta name="description" content="Sun in Aquarius: what a original core identity means for personality, love and work. Dates, element, ruler and honest strengths - plus a free calculator." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/learn/sun-in-aquarius/" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Sun in Aquarius — Dates, Traits &amp; Meaning" />
+<meta property="og:description" content="Sun in Aquarius: what a original core identity means for personality, love and work. Dates, element, ruler and honest strengths - plus a free calculator." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/learn/sun-in-aquarius/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sun in Aquarius — Dates, Traits &amp; Meaning" />
+<meta name="twitter:description" content="Sun in Aquarius: what a original core identity means for personality, love and work. Dates, element, ruler and honest strengths - plus a free calculator." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://celestial-big-three.pages.dev/learn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sun in Aquarius",
+      "item": "https://celestial-big-three.pages.dev/learn/sun-in-aquarius/"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What dates is the Sun in Aquarius?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Sun is in Aquarius from about January 20 - February 18, but the exact boundary shifts by a day from year to year because the calendar and the Sun's apparent motion do not align perfectly. If you were born on a cusp date, the only reliable answer comes from computing the Sun's actual position - which is exactly what the calculator above does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Aquarius Sun like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "An Aquarius Sun expresses itself through original energy: original, independent, visionary. Aquarius is the sign that seems to have arrived from a few decades ahead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find my exact Sun sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your birth date, birth time and birthplace in the calculator on the home page. Your birth date alone pins the Sun down to a single degree; the birth time and place additionally unlock your Moon sign, Rising sign and the full chart wheel - all computed locally in your browser, with nothing sent to a server."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Sun in Aquarius</span></nav>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">♂ Sun sign guide &middot; Air &middot; Fixed</p>
+        <h1>Sun in Aquarius: The Future Thinker</h1>
+        <p class="subheading">
+          In astrology the Sun represents your core identity: the self that remains when moods, roles and first impressions are stripped away. Its sign depends only on your birth date, which is why the Sun is the easiest placement to know - and the most oversimplified. The guide below is about the Sun in this sign specifically; your Moon and Rising describe how it is worn, and the calculator computes all three together.
+        </p>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:1rem;margin-top:2.25rem">
+        <article class="glass contact-card" style="text-align:center"><h2>Dates</h2><p><strong>January 20 - February 18</strong><br /><span style="font-size:.78rem">approximate - cusp birthdays should be calculated</span></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Element</h2><p><strong>Air</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Modality</h2><p><strong>Fixed</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Ruler</h2><p><strong>Saturn / Uranus</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Glyph</h2><p style="font-size:1.9rem;margin:0"><strong>♂</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Keywords</h2><p><strong>original, independent, visionary</strong></p></article>
+      </div>
+
+      <div class="glass legal-card" style="margin-top:2.75rem">
+        <div class="legal-body">
+          <h2>Sun in Aquarius: the core identity</h2>
+          <p>Aquarius is the sign that seems to have arrived from a few decades ahead. With the Sun here, identity forms around ideas and principles rather than around roles: original thinking, independence, an instinct for the rule that exists only because it has always existed. An Aquarius Sun is friendly with everyone and known deeply by few - the distance is not coldness but objectivity, a habit of observing even its own feelings from a slight remove.</p>
+          <h3>Strengths of this placement</h3>
+          <ul>
+            <li><strong>Original</strong> - the signature quality, felt by everyone who meets this Sun</li>
+            <li><strong>Independent</strong> - how the identity holds its shape under pressure</li>
+            <li><strong>Visionary</strong> - the flavour that makes this Sun unmistakable</li>
+          </ul>
+          <h3>Challenges worth knowing about</h3>
+          <ul>
+            <li>The same original streak that makes this Sun effective can harden into excess when it goes unchecked</li>
+            <li>Identity can fuse with the role ("I am the one who always..."), which makes change feel like loss</li>
+            <li>Every sign is a whole person problem-solver, not a verdict - the Moon, Rising and the rest of the chart complete the picture</li>
+          </ul>
+          <h3>In love</h3>
+          <p>In love, Aquarius wants a partnership between two whole worlds - friendship first, attraction second, autonomy always. It shows affection through ideas, loyalty and shared causes more than through conventional romance. The growth edge is descent: coming down out of the principle and into the moment, because a partner eventually needs to feel chosen, not just respected.</p>
+          <h3>At work</h3>
+          <p>At work, Aquarius is the systems thinker and reluctant rule-follower: technology, science, activism, design - anywhere a better model can replace an inherited one. It teams best on shared missions, not shared rituals. The development edge is timing: being right ten years early looks identical to being wrong, and change needs translation, not just invention.</p>
+          <h3>A famous example</h3>
+          <p>
+            <strong>Oprah Winfrey</strong> (host) - Aquarius Sun, Sagittarius Moon, Scorpio Rising,
+            computed from public birth records and shown in our own
+            <a href="/#celebrities">celebrity charts section</a>. One example proves nothing, but it
+            shows how a Sun placement reads inside a whole chart: the Sun is the lead instrument,
+            never the entire orchestra.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Sun in Aquarius: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="daqus1" id="daqus1btn">
+            <span>What dates is the Sun in Aquarius?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="daqus1" role="region" aria-labelledby="daqus1btn" hidden>
+            <p>The Sun is in Aquarius from about January 20 - February 18, but the exact boundary shifts by a day from year to year because the calendar and the Sun's apparent motion do not align perfectly. If you were born on a cusp date, the only reliable answer comes from computing the Sun's actual position - which is exactly what the calculator above does.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="daqus2" id="daqus2btn">
+            <span>What is a Aquarius Sun like?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="daqus2" role="region" aria-labelledby="daqus2btn" hidden>
+            <p>An Aquarius Sun expresses itself through original energy: original, independent, visionary. Aquarius is the sign that seems to have arrived from a few decades ahead.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="daqus3" id="daqus3btn">
+            <span>How do I find my exact Sun sign?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="daqus3" role="region" aria-labelledby="daqus3btn" hidden>
+            <p>Enter your birth date, birth time and birthplace in the calculator on the home page. Your birth date alone pins the Sun down to a single degree; the birth time and place additionally unlock your Moon sign, Rising sign and the full chart wheel - all computed locally in your browser, with nothing sent to a server.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Explore the neighbouring energies</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>The other Air signs</h2>
+          <p>Air signs share this Sun's elemental language and temper it differently.</p>
+          <p style="margin-top:.5rem"><a href="/learn/sun-in-gemini/">Sun in Gemini</a> &middot; <a href="/learn/sun-in-libra/">Sun in Libra</a></p>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>Moon in Aquarius?</h2>
+          <p>The same energy, worn from the inside - the emotional version of this sign. The Moon-sign guides are the next cluster in this library.</p>
+          <p style="margin-top:.5rem"><a href="/learn/">About the coming Moon guides</a></p>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#8599;</span>
+          <h2>Find yours exactly</h2>
+          <p>Cusp dates, late-night births and time zones make the boundaries fuzzy. Compute the real degree instead of guessing.</p>
+          <a class="btn btn-primary" style="margin-top:.9rem" href="/#calculator"><span aria-hidden="true">&#10022;</span> Calculate your Big Three</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Your Sun is only one of three</h2>
+        <p>See it in context: the full natal chart, aspects and patterns, computed privately in your browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Back to Learn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/page.js" defer></script>
+</body>
+</html>

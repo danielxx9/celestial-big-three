@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rising Sign Calculator (Ascendant) — Free &amp; Exact</title>
+<meta name="description" content="Compute your Rising sign from birth time and place. The Ascendant changes every two hours, so we use real coordinates and historical time zones." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/rising-sign-calculator" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Rising Sign Calculator (Ascendant) — Free &amp; Exact" />
+<meta property="og:description" content="Compute your Rising sign from birth time and place. The Ascendant changes every two hours, so we use real coordinates and historical time zones." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/rising-sign-calculator" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/rising-sign-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Rising Sign Calculator — Celestial Big Three free astrology calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Rising Sign Calculator (Ascendant) — Free &amp; Exact" />
+<meta name="twitter:description" content="Compute your Rising sign from birth time and place. The Ascendant changes every two hours, so we use real coordinates and historical time zones." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/rising-sign-calculator.png" />
+<meta name="twitter:image:alt" content="Rising Sign Calculator — Celestial Big Three free astrology calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Celestial Big Three \u2014 Rising Sign Calculator (Ascendant)",
+  "url": "https://celestial-big-three.pages.dev/rising-sign-calculator",
+  "description": "Compute your Rising sign from birth time and place. The Ascendant changes every two hours, so we use real coordinates and historical time zones.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Requires a modern browser with ECMAScript 2017 support.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://celestial-big-three.pages.dev/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Rising Sign Calculator",
+      "item": "https://celestial-big-three.pages.dev/rising-sign-calculator"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How exact does my birth time need to be?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ideally to the minute \u2014 the Ascendant moves roughly one degree every four minutes. A fifteen-minute error shifts it about four degrees, which usually stays inside the sign but can flip it near a boundary; the displayed degree lets you judge how close you are."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate my Rising sign without a birth time?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, honestly. No method recovers an angle that was never recorded; anything promising otherwise is a guess dressed as a calculation. The birth-time-unknown guide covers legitimate recovery routes instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why is my Rising sign different on another site?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nearly always a time-zone issue: some sites apply today's offset to historical births, or use a rounded city centre. Here the historical IANA rules and the geocoded coordinates of your city are used \u2014 including the half-hour and quarter-hour zones most calculators mishandle."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the Rising sign a mask, or the real me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is the interface \u2014 how your chart meets the world before anyone knows you. Most astrologers read it as neither mask nor core, but the lens that colours how both the Sun and the Moon express."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-tool="rising">
+<noscript><div class="noscript-banner">These calculators require JavaScript — the astronomy runs locally in your browser.</div></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Rising Sign Calculator</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,2.75rem)">
+        <p class="eyebrow">Rising sign · time + place required</p>
+        <h1>Rising Sign <span class="grad-text">Calculator</span></h1>
+        <p class="subheading">
+          The Ascendant changes roughly every two hours and depends on where — not just when — you were born. Real coordinates, historical time zones and honest error bars, computed locally.
+        </p>
+      </div>
+
+      <form id="t-form" class="glass calc-card" novalidate>
+        <div class="calc-head">
+          <h2>Enter your birth details</h2>
+          <p>The Rising sign needs all three: date, time and place. It changes roughly every two hours and depends on where on Earth you stood.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field" data-field="tc-date">
+            <label for="tc-date">Birth Date <span class="req" aria-hidden="true">*</span></label>
+            <input id="tc-date" name="birthDate" type="date" min="1600-01-01" required />
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field" data-field="tc-time">
+            <label for="tc-time">Birth Time <span class="req" aria-hidden="true">*</span></label>
+            <input id="tc-time" name="birthTime" type="time" step="60" required />
+            <p class="hint">To the minute if you have it — the Ascendant moves about 1° every four minutes.</p>
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field" data-field="tc-city">
+            <label for="tc-city">Birth City <span class="req" aria-hidden="true">*</span></label>
+            <input id="tc-city" name="birthPlace" type="text" list="tc-list"
+                   placeholder="e.g. London, United Kingdom" autocomplete="address-level2" required />
+            <datalist id="tc-list" class="t-cities"></datalist>
+            <p class="hint">Latitude changes how long each sign stays on the horizon.</p>
+            <p class="error" role="alert"></p>
+          </div>
+        </div>
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary btn-lg"><span class="btn-icon" aria-hidden="true">&#8599;</span><span class="btn-label">Calculate my Rising sign</span><span class="spinner" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <p class="t-status" id="tc-status" role="status" hidden></p>
+      <div id="tc-result" hidden></div>
+
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Why the Rising sign demands so much precision</h2>
+          <p>The Ascendant is the zodiac degree rising on the eastern horizon at your birth moment, computed from your exact coordinates and local clock time. The horizon sweeps a full 360° every 24 hours, so each sign takes over in roughly two-hour shifts — which is why birth-time carelessness is fatal here. The engine converts your local time to Universal Time using the historical offset in force on your birth date, then evaluates the ascendant formula for your latitude and longitude.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Where you were born matters as much as when</h2>
+          <p>Latitude changes how long each sign stays on the horizon. Near the equator the twelve signs rise almost evenly — close to the theoretical two hours each. At higher latitudes the signs of short ascension rush up in well under an hour, while their opposite signs take three or more. This is also why two people born the same afternoon in different cities can have different Rising signs, and why this calculator treats birthplace as a required field rather than a nice-to-have.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>What the Rising sign describes</h2>
+          <p>The Ascendant is the doorway: the first impression you make, the style with which you approach new situations, and the lens through which the rest of your chart is read. Houses are assigned from it, so an error here reorders your entire chart. The <a href="/learn/rising-sign-meaning/">Rising sign meaning guide</a> covers each of the twelve in depth, and the <a href="/learn/sun-moon-rising-combinations/">combinations guide</a> shows how Rising, Sun and Moon read as one person.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Rising Sign Calculator: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq1" id="tq1btn">
+            <span>How exact does my birth time need to be?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq1" role="region" aria-labelledby="tq1btn" hidden>
+            <p>Ideally to the minute — the Ascendant moves roughly one degree every four minutes. A fifteen-minute error shifts it about four degrees, which usually stays inside the sign but can flip it near a boundary; the displayed degree lets you judge how close you are.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq2" id="tq2btn">
+            <span>Can I calculate my Rising sign without a birth time?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq2" role="region" aria-labelledby="tq2btn" hidden>
+            <p>No, honestly. No method recovers an angle that was never recorded; anything promising otherwise is a guess dressed as a calculation. The birth-time-unknown guide covers legitimate recovery routes instead.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq3" id="tq3btn">
+            <span>Why is my Rising sign different on another site?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq3" role="region" aria-labelledby="tq3btn" hidden>
+            <p>Nearly always a time-zone issue: some sites apply today's offset to historical births, or use a rounded city centre. Here the historical IANA rules and the geocoded coordinates of your city are used — including the half-hour and quarter-hour zones most calculators mishandle.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq4" id="tq4btn">
+            <span>Is the Rising sign a mask, or the real me?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq4" role="region" aria-labelledby="tq4btn" hidden>
+            <p>It is the interface — how your chart meets the world before anyone knows you. Most astrologers read it as neither mask nor core, but the lens that colours how both the Sun and the Moon express.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Continue with the other tools</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>Sun Sign Calculator</h2>
+          <p>Date only — with cusp-day detection and the exact degree.</p>
+          <a class="btn btn-ghost" href="/sun-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>Moon Sign Calculator</h2>
+          <p>Date, time and city — with historical time zones and a sign-change warning.</p>
+          <a class="btn btn-ghost" href="/moon-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>Birth Chart Calculator</h2>
+          <p>Every planet, degree and house — then the interactive wheel.</p>
+          <a class="btn btn-ghost" href="/birth-chart-calculator">Open the tool</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>The Rising sign unlocks the whole chart</h2>
+        <p>With a time and place, the full calculator adds all twelve house cusps, the Midheaven and every planet's house placement.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the full calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Browse the Learn hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/astro-core.js" defer></script>
+<script src="/page.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

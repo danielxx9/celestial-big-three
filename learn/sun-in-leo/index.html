@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sun in Leo — Dates, Traits &amp; Meaning</title>
+<meta name="description" content="Sun in Leo: what a warm core identity means for personality, love and work. Dates, element, ruler and honest strengths - plus a free calculator." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/learn/sun-in-leo/" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Sun in Leo — Dates, Traits &amp; Meaning" />
+<meta property="og:description" content="Sun in Leo: what a warm core identity means for personality, love and work. Dates, element, ruler and honest strengths - plus a free calculator." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/learn/sun-in-leo/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sun in Leo — Dates, Traits &amp; Meaning" />
+<meta name="twitter:description" content="Sun in Leo: what a warm core identity means for personality, love and work. Dates, element, ruler and honest strengths - plus a free calculator." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Learn",
+      "item": "https://celestial-big-three.pages.dev/learn/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Sun in Leo",
+      "item": "https://celestial-big-three.pages.dev/learn/sun-in-leo/"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What dates is the Sun in Leo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Sun is in Leo from about July 23 - August 22, but the exact boundary shifts by a day from year to year because the calendar and the Sun's apparent motion do not align perfectly. If you were born on a cusp date, the only reliable answer comes from computing the Sun's actual position - which is exactly what the calculator above does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a Leo Sun like?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A Leo Sun expresses itself through expressive energy: expressive, warm, confident. Leo is the only sign ruled by the Sun itself, and it behaves like it: visible, warm, impossible to ignore for long."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I find my exact Sun sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your birth date, birth time and birthplace in the calculator on the home page. Your birth date alone pins the Sun down to a single degree; the birth time and place additionally unlock your Moon sign, Rising sign and the full chart wheel - all computed locally in your browser, with nothing sent to a server."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Sun in Leo</span></nav>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">♌ Sun sign guide &middot; Fire &middot; Fixed</p>
+        <h1>Sun in Leo: The Radiant Heart</h1>
+        <p class="subheading">
+          In astrology the Sun represents your core identity: the self that remains when moods, roles and first impressions are stripped away. Its sign depends only on your birth date, which is why the Sun is the easiest placement to know - and the most oversimplified. The guide below is about the Sun in this sign specifically; your Moon and Rising describe how it is worn, and the calculator computes all three together.
+        </p>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:1rem;margin-top:2.25rem">
+        <article class="glass contact-card" style="text-align:center"><h2>Dates</h2><p><strong>July 23 - August 22</strong><br /><span style="font-size:.78rem">approximate - cusp birthdays should be calculated</span></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Element</h2><p><strong>Fire</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Modality</h2><p><strong>Fixed</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Ruler</h2><p><strong>Sun</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Glyph</h2><p style="font-size:1.9rem;margin:0"><strong>♌</strong></p></article>
+        <article class="glass contact-card" style="text-align:center"><h2>Keywords</h2><p><strong>expressive, warm, confident</strong></p></article>
+      </div>
+
+      <div class="glass legal-card" style="margin-top:2.75rem">
+        <div class="legal-body">
+          <h2>Sun in Leo: the core identity</h2>
+          <p>Leo is the only sign ruled by the Sun itself, and it behaves like it: visible, warm, impossible to ignore for long. With the Sun here, identity grows around creative self-expression - not necessarily art, but the act of putting yourself into what you make and standing behind it. A Leo Sun gives generously to its audience and needs acknowledgement back. When recognition flows, Leo is magnificent company; when it stops, the shadow side - pride, drama, wounded silence - takes the stage.</p>
+          <h3>Strengths of this placement</h3>
+          <ul>
+            <li><strong>Expressive</strong> - the signature quality, felt by everyone who meets this Sun</li>
+            <li><strong>Warm</strong> - how the identity holds its shape under pressure</li>
+            <li><strong>Confident</strong> - the flavour that makes this Sun unmistakable</li>
+          </ul>
+          <h3>Challenges worth knowing about</h3>
+          <ul>
+            <li>The same expressive streak that makes this Sun effective can harden into excess when it goes unchecked</li>
+            <li>Identity can fuse with the role ("I am the one who always..."), which makes change feel like loss</li>
+            <li>Every sign is a whole person problem-solver, not a verdict - the Moon, Rising and the rest of the chart complete the picture</li>
+          </ul>
+          <h3>In love</h3>
+          <p>In love, Leo is romance on a full battery: grand gestures, fierce loyalty, a partner championed loudly in public. What it asks in return is simple and non-negotiable - to be seen. The relationship deepens when Leo learns that quiet appreciation still counts, and that a partner's independent life is not a dimming of the spotlight but proof the glow is real.</p>
+          <h3>At work</h3>
+          <p>At work, Leo is the natural front person: teams rally, clients remember, morale climbs. Best roles put Leo's name on the work - leadership, performance, brand, anything with an audience. The development area is sharing the stage; delegating the visible parts is how a Leo Sun turns admiration into actual authority.</p>
+          <h3>A famous example</h3>
+          <p>
+            <strong>Madonna</strong> (musician) - Leo Sun, Virgo Moon, Virgo Rising,
+            computed from public birth records and shown in our own
+            <a href="/#celebrities">celebrity charts section</a>. One example proves nothing, but it
+            shows how a Sun placement reads inside a whole chart: the Sun is the lead instrument,
+            never the entire orchestra.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Sun in Leo: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="dleos1" id="dleos1btn">
+            <span>What dates is the Sun in Leo?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="dleos1" role="region" aria-labelledby="dleos1btn" hidden>
+            <p>The Sun is in Leo from about July 23 - August 22, but the exact boundary shifts by a day from year to year because the calendar and the Sun's apparent motion do not align perfectly. If you were born on a cusp date, the only reliable answer comes from computing the Sun's actual position - which is exactly what the calculator above does.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="dleos2" id="dleos2btn">
+            <span>What is a Leo Sun like?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="dleos2" role="region" aria-labelledby="dleos2btn" hidden>
+            <p>A Leo Sun expresses itself through expressive energy: expressive, warm, confident. Leo is the only sign ruled by the Sun itself, and it behaves like it: visible, warm, impossible to ignore for long.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="dleos3" id="dleos3btn">
+            <span>How do I find my exact Sun sign?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="dleos3" role="region" aria-labelledby="dleos3btn" hidden>
+            <p>Enter your birth date, birth time and birthplace in the calculator on the home page. Your birth date alone pins the Sun down to a single degree; the birth time and place additionally unlock your Moon sign, Rising sign and the full chart wheel - all computed locally in your browser, with nothing sent to a server.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Explore the neighbouring energies</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>The other Fire signs</h2>
+          <p>Fire signs share this Sun's elemental language and temper it differently.</p>
+          <p style="margin-top:.5rem"><a href="/learn/sun-in-aries/">Sun in Aries</a> &middot; <a href="/learn/sun-in-sagittarius/">Sun in Sagittarius</a></p>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>Moon in Leo?</h2>
+          <p>The same energy, worn from the inside - the emotional version of this sign. The Moon-sign guides are the next cluster in this library.</p>
+          <p style="margin-top:.5rem"><a href="/learn/">About the coming Moon guides</a></p>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#8599;</span>
+          <h2>Find yours exactly</h2>
+          <p>Cusp dates, late-night births and time zones make the boundaries fuzzy. Compute the real degree instead of guessing.</p>
+          <a class="btn btn-primary" style="margin-top:.9rem" href="/#calculator"><span aria-hidden="true">&#10022;</span> Calculate your Big Three</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Your Sun is only one of three</h2>
+        <p>See it in context: the full natal chart, aspects and patterns, computed privately in your browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Back to Learn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/page.js" defer></script>
+</body>
+</html>

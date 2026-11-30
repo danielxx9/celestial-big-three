@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Moon Sign Calculator — Free, Exact &amp; Time-Zone Aware</title>
+<meta name="description" content="Your Moon sign from birth date, time and city — historical DST handled, Moon accurate to about 0.02°. Plus what your Moon says about your emotional world." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/moon-sign-calculator" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Moon Sign Calculator — Free, Exact &amp; Time-Zone Aware" />
+<meta property="og:description" content="Your Moon sign from birth date, time and city — historical DST handled, Moon accurate to about 0.02°. Plus what your Moon says about your emotional world." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/moon-sign-calculator" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/moon-sign-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Moon Sign Calculator — Celestial Big Three free astrology calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Moon Sign Calculator — Free, Exact &amp; Time-Zone Aware" />
+<meta name="twitter:description" content="Your Moon sign from birth date, time and city — historical DST handled, Moon accurate to about 0.02°. Plus what your Moon says about your emotional world." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/moon-sign-calculator.png" />
+<meta name="twitter:image:alt" content="Moon Sign Calculator — Celestial Big Three free astrology calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Celestial Big Three \u2014 Moon Sign Calculator",
+  "url": "https://celestial-big-three.pages.dev/moon-sign-calculator",
+  "description": "Your Moon sign from birth date, time and city \u2014 historical DST handled, Moon accurate to about 0.02\u00b0. Plus what your Moon says about your emotional world.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Requires a modern browser with ECMAScript 2017 support.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://celestial-big-three.pages.dev/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Moon Sign Calculator",
+      "item": "https://celestial-big-three.pages.dev/moon-sign-calculator"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Can I get my Moon sign from my birth date alone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Usually, yes \u2014 but not always. This page assumes noon when no time is entered and warns you whenever the Moon changed signs during that date, which happens on a sizable share of days. With a birth time, the answer is definitive."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do different websites disagree about my Moon sign?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Three usual reasons: a noon-instead-of-birth-time assumption, today's time-zone offset applied to a historical birth (daylight-saving rules change), or a simplified lunar series. All three are handled here, which is why our answer survives cross-checking."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the Moon sign actually describe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your inner weather: instinctive reactions, what soothes you, how you need to be cared for, and the private self that appears once familiarity is established. The Sun is who you are becoming; the Moon is how it feels from the inside."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "My birth time is unknown \u2014 what now?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter the date without a time. You will get the noon-computed Moon with an explicit warning whenever the sign could differ. The birth-time-unknown guide on the Learn hub lists realistic ways to recover or bracket an unknown time."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-tool="moon">
+<noscript><div class="noscript-banner">These calculators require JavaScript — the astronomy runs locally in your browser.</div></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Moon Sign Calculator</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,2.75rem)">
+        <p class="eyebrow">Moon sign · time + place · DST-aware</p>
+        <h1>Moon Sign <span class="grad-text">Calculator</span></h1>
+        <p class="subheading">
+          The Moon changes signs every two and a half days — which makes it the placement worth computing properly. Exact lunar series, your real birth-time zone, and a warning whenever the day's answer could flip.
+        </p>
+      </div>
+
+      <form id="t-form" class="glass calc-card" novalidate>
+        <div class="calc-head">
+          <h2>Enter your birth details</h2>
+          <p>Time and city make the Moon definitive rather than approximate — the sign can change within a single day.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field" data-field="tc-date">
+            <label for="tc-date">Birth Date <span class="req" aria-hidden="true">*</span></label>
+            <input id="tc-date" name="birthDate" type="date" min="1600-01-01" required />
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field" data-field="tc-time">
+            <label for="tc-time">Birth Time <span class="opt">recommended</span></label>
+            <input id="tc-time" name="birthTime" type="time" step="60" />
+            <p class="hint">The Moon can change signs within a single day.</p>
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field" data-field="tc-city">
+            <label for="tc-city">Birth City <span class="opt">recommended</span></label>
+            <input id="tc-city" name="birthPlace" type="text" list="tc-list"
+                   placeholder="e.g. Kanpur, India or any town" autocomplete="address-level2" />
+            <datalist id="tc-list" class="t-cities"></datalist>
+            <p class="hint">100+ cities are built in; any town worldwide is found via online lookup.</p>
+            <p class="error" role="alert"></p>
+          </div>
+        </div>
+        <div class="checkline">
+          <input id="tc-unknown" type="checkbox" class="t-unknown" data-note="tc-unote" />
+          <label for="tc-unknown">I don't know my exact birth time</label>
+        </div>
+        <p class="hint hint--warn" id="tc-unote" hidden>
+          Without a time the Moon is computed for 12:00 noon and may be off if the Moon changed signs that day — the result will tell you when that applies.
+        </p>
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary btn-lg"><span class="btn-icon" aria-hidden="true">&#9789;</span><span class="btn-label">Calculate my Moon sign</span><span class="spinner" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <p class="t-status" id="tc-status" role="status" hidden></p>
+      <div id="tc-result" hidden></div>
+
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Why the Moon needs your time and place</h2>
+          <p>The Moon is the fastest body in the chart, covering roughly 13.2° per day — a full sign every two and a half days. That speed has two consequences. First, the sign genuinely depends on the hour: two people born at dawn and dusk on the same day can have different Moon signs. Second, the Moon's position is an angle measured from your birthplace, and your birth clock is local — so the engine converts it to Universal Time using the exact offset in force on that date, including historical daylight-saving rules your browser ships with its IANA timezone database, before computing the Moon's longitude.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>How accurate this calculator is</h2>
+          <p>The lunar series here is a truncated ELP-2000 model with the main perturbation terms, accurate to about 0.02° — the Moon's sign is right unless your birth time is wrong. A two-hour timing error moves the Moon roughly a degree, which only matters when the Moon sits within about a degree of a sign boundary; the result warns you whenever that is the case, both for a missing time (noon assumption, with a whole-date sign-change check) and for a given time (a ±6 hour boundary scan).</p><p>Sites that disagree about your Moon sign are almost always using a noon assumption, today's time-zone offset instead of the historical one, or a simplified lunar series. All three are handled here, which is why this answer survives cross-checking.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Reading the result</h2>
+          <p>The Moon sign describes your emotional default settings: what comfort actually feels like to you, how you process feelings before words arrive, and the private self that appears once familiarity is established. Read it against your Sun — the blend is the person. A Capricorn Sun with a Pisces Moon leads with competence but feels tides; a Cancer Sun with an Aries Moon nurtures at sprint pace. The <a href="/learn/moon-sign-meaning/">Moon sign meaning guide</a> walks all twelve, and the <a href="/learn/sun-moon-rising-combinations/">combinations guide</a> shows how to fuse Sun and Moon into one coherent read.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Moon Sign Calculator: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq1" id="tq1btn">
+            <span>Can I get my Moon sign from my birth date alone?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq1" role="region" aria-labelledby="tq1btn" hidden>
+            <p>Usually, yes — but not always. This page assumes noon when no time is entered and warns you whenever the Moon changed signs during that date, which happens on a sizable share of days. With a birth time, the answer is definitive.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq2" id="tq2btn">
+            <span>Why do different websites disagree about my Moon sign?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq2" role="region" aria-labelledby="tq2btn" hidden>
+            <p>Three usual reasons: a noon-instead-of-birth-time assumption, today's time-zone offset applied to a historical birth (daylight-saving rules change), or a simplified lunar series. All three are handled here, which is why our answer survives cross-checking.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq3" id="tq3btn">
+            <span>What does the Moon sign actually describe?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq3" role="region" aria-labelledby="tq3btn" hidden>
+            <p>Your inner weather: instinctive reactions, what soothes you, how you need to be cared for, and the private self that appears once familiarity is established. The Sun is who you are becoming; the Moon is how it feels from the inside.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq4" id="tq4btn">
+            <span>My birth time is unknown — what now?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq4" role="region" aria-labelledby="tq4btn" hidden>
+            <p>Enter the date without a time. You will get the noon-computed Moon with an explicit warning whenever the sign could differ. The birth-time-unknown guide on the Learn hub lists realistic ways to recover or bracket an unknown time.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Continue with the other tools</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>Sun Sign Calculator</h2>
+          <p>Date only — with cusp-day detection and the exact degree.</p>
+          <a class="btn btn-ghost" href="/sun-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#8599;</span>
+          <h2>Rising Sign Calculator</h2>
+          <p>The two-hour sign that decides your houses and first impressions.</p>
+          <a class="btn btn-ghost" href="/rising-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>Birth Chart Calculator</h2>
+          <p>Every planet, degree and house — then the interactive wheel.</p>
+          <a class="btn btn-ghost" href="/birth-chart-calculator">Open the tool</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>See the Moon in context</h2>
+        <p>The full calculator renders your Moon on the chart wheel, in its house, with its aspects to every other planet — computed locally.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the full calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Browse the Learn hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/astro-core.js" defer></script>
+<script src="/page.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

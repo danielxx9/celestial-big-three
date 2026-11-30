@@ -1,0 +1,31 @@
+# deploy.yml — OPTIONAL CI/CD: deploys the site to Cloudflare Pages with
+# Wrangler on every push to main. Use this OR the built-in Git integration,
+# not both (two deploy pipelines would race on every commit).
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   CLOUDFLARE_API_TOKEN   — token with "Cloudflare Pages — Edit" permission
+#   CLOUDFLARE_ACCOUNT_ID  — your Cloudflare account ID (dashboard right column)
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy . --project-name=celestial-big-three

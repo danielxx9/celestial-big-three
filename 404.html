@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page Not Found — Celestial Big Three</title>
+<meta name="description" content="The page you were looking for drifted out of orbit. Head back to the Celestial Big Three calculator." />
+<meta name="robots" content="noindex, follow" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  Cloudflare Pages serves this file automatically (with a 404 status) for any
+  path that does not match a real file. This page therefore uses absolute
+  URLs ("/styles.css", "/", ...) — it may be rendered at any unknown path.
+-->
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="nf-hero">
+    <div class="container">
+      <p class="eyebrow">Lost among the stars</p>
+      <p class="nf-num grad-text" aria-hidden="true">404</p>
+      <h1 style="font-size:clamp(1.6rem,3.5vw,2.3rem)">This page drifted out of orbit</h1>
+      <p class="subheading" style="margin-top:.9rem">
+        The link may be broken, mistyped, or the page may have moved.
+        The stars you are looking for are still here:
+      </p>
+      <div class="nf-actions">
+        <a class="btn btn-primary" href="/"><span aria-hidden="true">✦</span> Back to the calculator</a>
+        <a class="btn btn-ghost" href="/about"><span aria-hidden="true">★</span> About the site</a>
+        <a class="btn btn-ghost" href="/contact"><span aria-hidden="true">✉</span> Report a broken link</a>
+      </div>
+      <p class="nf-hint">
+        Tip: share and challenge links look like <code style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace">/?challenge=1&amp;d=…</code> —
+        they must be opened exactly as generated. A shortened or edited link can lose the birth data it carries.
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/page.js" defer></script>
+</body>
+</html>

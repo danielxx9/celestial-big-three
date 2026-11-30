@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Synastry Calculator — Two-Chart Compatibility, Free</title>
+<meta name="description" content="Compare two birth charts and score romance, communication, chemistry, trust and long-term potential from real cross-aspects. Private — nothing uploaded." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/synastry-calculator" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Synastry Calculator — Two-Chart Compatibility, Free" />
+<meta property="og:description" content="Compare two birth charts and score romance, communication, chemistry, trust and long-term potential from real cross-aspects. Private — nothing uploaded." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/synastry-calculator" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/synastry-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Synastry Calculator — Celestial Big Three free astrology calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Synastry Calculator — Two-Chart Compatibility, Free" />
+<meta name="twitter:description" content="Compare two birth charts and score romance, communication, chemistry, trust and long-term potential from real cross-aspects. Private — nothing uploaded." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/synastry-calculator.png" />
+<meta name="twitter:image:alt" content="Synastry Calculator — Celestial Big Three free astrology calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Celestial Big Three \u2014 Synastry Calculator",
+  "url": "https://celestial-big-three.pages.dev/synastry-calculator",
+  "description": "Compare two birth charts and score romance, communication, chemistry, trust and long-term potential from real cross-aspects. Private \u2014 nothing uploaded.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Requires a modern browser with ECMAScript 2017 support.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://celestial-big-three.pages.dev/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Synastry Calculator",
+      "item": "https://celestial-big-three.pages.dev/synastry-calculator"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is synastry more accurate than sun-sign compatibility?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Far. Sun-sign compatibility compares one factor out of many; synastry compares every major planet pair across two complete charts \u2014 Moon, Venus, Mars, Saturn included. Sun-sign compatibility is the headline; synastry is the article."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can we compare charts without birth times?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 both charts compute from dates alone and every planet-to-planet aspect still works. What is lost is the Rising sign, Midheaven and houses on the time-missing side, which removes some house-based contacts; the result notes this."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Where is this data sent?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nowhere. Both charts, the scoring and the rendering happen in your browser with the same local engine as the calculator. There is no account, no upload and no server round-trip \u2014 close the tab and it is gone."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a good synastry score?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Treat 45\u201370 as the normal human range \u2014 most real relationships live there. High scores describe ease, not endurance; the trust and long-term bars predict staying power better than the chemistry bar. Use the aspects list, not the single number, for anything that matters."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-tool="synastry">
+<noscript><div class="noscript-banner">These calculators require JavaScript — the astronomy runs locally in your browser.</div></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Synastry Calculator</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,2.75rem)">
+        <p class="eyebrow">Synastry · two charts · five categories</p>
+        <h1>Synastry <span class="grad-text">Calculator</span></h1>
+        <p class="subheading">
+          Two charts, one conversation: cross-aspects scored across romance, communication, chemistry, trust and long-term potential — computed locally, in about a second.
+        </p>
+      </div>
+
+      <form id="ts-form" class="glass calc-card" novalidate>
+        <div class="calc-head">
+          <h2>Two birth charts, one comparison</h2>
+          <p>Birth times are optional — but including them adds that person's Rising sign, Midheaven and house-based contacts to the comparison.</p>
+        </div>
+        <fieldset class="t-person">
+          <legend>Person 1</legend>
+          <div class="form-grid">
+            <div class="field" data-field="ta-date">
+              <label for="ta-date">Birth Date <span class="req" aria-hidden="true">*</span></label>
+              <input id="ta-date" type="date" min="1600-01-01" required />
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field" data-field="ta-time">
+              <label for="ta-time">Birth Time <span class="opt">recommended</span></label>
+              <input id="ta-time" type="time" step="60" />
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field" data-field="ta-city">
+              <label for="ta-city">Birth City <span class="req" aria-hidden="true">*</span></label>
+              <input id="ta-city" type="text" list="ta-list" placeholder="e.g. Chennai, India" autocomplete="address-level2" />
+              <datalist id="ta-list" class="t-cities"></datalist>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+          <div class="checkline">
+            <input id="ta-unknown" type="checkbox" class="t-unknown" data-note="ta-unote" />
+            <label for="ta-unknown">Birth time unknown</label>
+          </div>
+          <p class="hint hint--warn" id="ta-unote" hidden>Without a time, Person 1's Rising, Midheaven and houses drop out of the comparison and the Moon is computed for noon.</p>
+        </fieldset>
+        <fieldset class="t-person">
+          <legend>Person 2</legend>
+          <div class="form-grid">
+            <div class="field" data-field="tb-date">
+              <label for="tb-date">Birth Date <span class="req" aria-hidden="true">*</span></label>
+              <input id="tb-date" type="date" min="1600-01-01" required />
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field" data-field="tb-time">
+              <label for="tb-time">Birth Time <span class="opt">recommended</span></label>
+              <input id="tb-time" type="time" step="60" />
+              <p class="error" role="alert"></p>
+            </div>
+            <div class="field" data-field="tb-city">
+              <label for="tb-city">Birth City <span class="req" aria-hidden="true">*</span></label>
+              <input id="tb-city" type="text" list="tb-list" placeholder="e.g. Berlin, Germany" autocomplete="address-level2" />
+              <datalist id="tb-list" class="t-cities"></datalist>
+              <p class="error" role="alert"></p>
+            </div>
+          </div>
+          <div class="checkline">
+            <input id="tb-unknown" type="checkbox" class="t-unknown" data-note="tb-unote" />
+            <label for="tb-unknown">Birth time unknown</label>
+          </div>
+          <p class="hint hint--warn" id="tb-unote" hidden>Without a time, Person 2's Rising, Midheaven and houses drop out of the comparison and the Moon is computed for noon.</p>
+        </fieldset>
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary btn-lg"><span class="btn-icon" aria-hidden="true">&#9829;</span><span class="btn-label">Compare our charts</span><span class="spinner" aria-hidden="true"></span></button>
+          <button type="reset" class="btn btn-ghost">Clear both</button>
+        </div>
+      </form>
+      <p class="t-status" id="ts-status" role="status" hidden></p>
+      <div id="ts-result" hidden></div>
+
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>What synastry actually measures</h2>
+          <p>Synastry is the art of overlaying two natal charts and reading the angles between them: your Venus to their Mars, your Moon to their Saturn, your Sun to their Ascendant. Each pairing describes a specific conversation — attraction, comfort, friction, growth. This calculator computes both charts fully, scans every major cross-aspect, and distils them into five weighted categories plus an overall score, with the strongest harmonies and sharpest growth edges listed individually with their orbs.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>How the score is built</h2>
+          <p>Each category weights the planet pairs astrologers watch most: romance leans on Venus-Moon and Sun-Moon contacts, chemistry on Venus-Mars, trust on Moon-Saturn, communication on Mercury-Mercury and Mercury-Moon. Harmonious aspects raise a category, challenging ones lower it, conjunctions amplify, and tighter orbs count more heavily. Scores are calibrated so ordinary relationships land in the middle band — a deliberate design choice: real couples are mixtures, and a tool that hands out 90s to everyone is lying.</p><table class="data-table">
+        <thead><tr><th scope="col">Overall score</th><th scope="col">What it describes</th></tr></thead>
+        <tbody>
+          <tr><td>85 – 100</td><td>Effortless alignment — genuinely rare, and easy in the ways that matter most</td></tr>
+          <tr><td>70 – 84</td><td>Strong and supportive — the friction that exists is productive, not destructive</td></tr>
+          <tr><td>55 – 69</td><td>A balanced mixture — real chemistry and real challenges, rewarding honest work</td></tr>
+          <tr><td>40 – 54</td><td>Meaningful tension — teaches both people something; asks for patience</td></tr>
+          <tr><td>Below 40</td><td>Growth through friction — works when both people respect their differences</td></tr>
+        </tbody>
+      </table>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>Using it well</h2>
+          <p>Read the category bars before the headline number: a 68 with chemistry at 80 and communication at 45 describes a different relationship than a 68 with the reverse. Birth times matter — without them the Ascendant and Midheaven drop out of that person's side, thinning the house-based contacts. And remember the model's honest limit: synastry describes two charts interacting, not two people's choices. The <a href="/#synastry">interactive synastry studio</a> adds per-aspect readings and category-by-category exploration.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Synastry Calculator: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq1" id="tq1btn">
+            <span>Is synastry more accurate than sun-sign compatibility?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq1" role="region" aria-labelledby="tq1btn" hidden>
+            <p>Far. Sun-sign compatibility compares one factor out of many; synastry compares every major planet pair across two complete charts — Moon, Venus, Mars, Saturn included. Sun-sign compatibility is the headline; synastry is the article.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq2" id="tq2btn">
+            <span>Can we compare charts without birth times?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq2" role="region" aria-labelledby="tq2btn" hidden>
+            <p>Yes — both charts compute from dates alone and every planet-to-planet aspect still works. What is lost is the Rising sign, Midheaven and houses on the time-missing side, which removes some house-based contacts; the result notes this.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq3" id="tq3btn">
+            <span>Where is this data sent?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq3" role="region" aria-labelledby="tq3btn" hidden>
+            <p>Nowhere. Both charts, the scoring and the rendering happen in your browser with the same local engine as the calculator. There is no account, no upload and no server round-trip — close the tab and it is gone.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq4" id="tq4btn">
+            <span>What is a good synastry score?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq4" role="region" aria-labelledby="tq4btn" hidden>
+            <p>Treat 45–70 as the normal human range — most real relationships live there. High scores describe ease, not endurance; the trust and long-term bars predict staying power better than the chemistry bar. Use the aspects list, not the single number, for anything that matters.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Continue with the other tools</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9733;</span>
+          <h2>Celebrity Big Three Match</h2>
+          <p>Famous charts that share your combination, plus a rarity estimate.</p>
+          <a class="btn btn-ghost" href="/celebrity-match">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9650;</span>
+          <h2>Aspect Calculator</h2>
+          <p>Every aspect in your chart with exact orbs, tightest first.</p>
+          <a class="btn btn-ghost" href="/aspects-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>Birth Chart Calculator</h2>
+          <p>Every planet, degree and house — then the interactive wheel.</p>
+          <a class="btn btn-ghost" href="/birth-chart-calculator">Open the tool</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Go deeper than the score</h2>
+        <p>The interactive studio adds per-aspect readings, category exploration and shareable challenge links — all computed locally.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the full calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Browse the Learn hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/astro-core.js" defer></script>
+<script src="/page.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

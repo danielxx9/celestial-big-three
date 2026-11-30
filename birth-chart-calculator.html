@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Birth Chart Calculator — Planets, Signs &amp; Houses Free</title>
+<meta name="description" content="All planetary positions in your natal chart: every sign, degree, house and retrograde. Then open the interactive wheel — all computed in your browser." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/birth-chart-calculator" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Birth Chart Calculator — Planets, Signs &amp; Houses Free" />
+<meta property="og:description" content="All planetary positions in your natal chart: every sign, degree, house and retrograde. Then open the interactive wheel — all computed in your browser." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/birth-chart-calculator" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/birth-chart-calculator.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Birth Chart Calculator — Celestial Big Three free astrology calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Birth Chart Calculator — Planets, Signs &amp; Houses Free" />
+<meta name="twitter:description" content="All planetary positions in your natal chart: every sign, degree, house and retrograde. Then open the interactive wheel — all computed in your browser." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/birth-chart-calculator.png" />
+<meta name="twitter:image:alt" content="Birth Chart Calculator — Celestial Big Three free astrology calculator" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Celestial Big Three \u2014 Birth Chart Calculator",
+  "url": "https://celestial-big-three.pages.dev/birth-chart-calculator",
+  "description": "All planetary positions in your natal chart: every sign, degree, house and retrograde. Then open the interactive wheel \u2014 all computed in your browser.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Requires a modern browser with ECMAScript 2017 support.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://celestial-big-three.pages.dev/tools/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Birth Chart Calculator",
+      "item": "https://celestial-big-three.pages.dev/birth-chart-calculator"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a natal chart, in one paragraph?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A map of the sky at your birth moment as seen from your birthplace: every planet's zodiac sign, degree and house, plus the horizon angles. Astrologers read it as a system \u2014 signs say what, houses say where, aspects say how the parts talk to each other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which house system does this use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The table uses whole-sign houses \u2014 the historically primary system and the most robust when birth times are approximate. The interactive app also offers equal and Placidus, with a warning when Placidus breaks down at extreme latitudes."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does a retrograde planet mean in a natal chart?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is an optical condition \u2014 the planet appears to move backward because Earth is overtaking it in orbit. In a natal reading, that planet's function tends to run inward first, reviewed before expressed. About one in five charts has Mercury retrograde, so it is not an anomaly."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do Chiron and Lilith appear here but not on some other tools?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They are computed points rather than visible planets, and many free calculators skip them. Chiron uses a simplified model reliable across 1900\u20132100; Lilith here is mean Black Moon Lilith. Both can be toggled in the full app."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body data-tool="birth">
+<noscript><div class="noscript-banner">These calculators require JavaScript — the astronomy runs locally in your browser.</div></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">Birth Chart Calculator</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,2.75rem)">
+        <p class="eyebrow">Natal chart · full planetary snapshot</p>
+        <h1>Birth Chart <span class="grad-text">Calculator</span></h1>
+        <p class="subheading">
+          Every planet, every degree, every house — the full natal snapshot computed with the same engine as the interactive app, then one click to the live wheel.
+        </p>
+      </div>
+
+      <form id="t-form" class="glass calc-card" novalidate>
+        <div class="calc-head">
+          <h2>Enter your birth details</h2>
+          <p>Date, time and place — the same inputs the interactive app uses. No time? Every planet still computes; only the Rising sign and houses are withheld.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field" data-field="tc-date">
+            <label for="tc-date">Birth Date <span class="req" aria-hidden="true">*</span></label>
+            <input id="tc-date" name="birthDate" type="date" min="1600-01-01" required />
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field" data-field="tc-time">
+            <label for="tc-time">Birth Time <span class="opt">unlocks houses</span></label>
+            <input id="tc-time" name="birthTime" type="time" step="60" />
+            <p class="hint">House placements and the Midheaven need a time.</p>
+            <p class="error" role="alert"></p>
+          </div>
+          <div class="field" data-field="tc-city">
+            <label for="tc-city">Birth City <span class="opt">for the exact time zone</span></label>
+            <input id="tc-city" name="birthPlace" type="text" list="tc-list"
+                   placeholder="e.g. Bengaluru, India or any town" autocomplete="address-level2" />
+            <datalist id="tc-list" class="t-cities"></datalist>
+            <p class="hint">100+ cities built in; any town worldwide via online lookup.</p>
+            <p class="error" role="alert"></p>
+          </div>
+        </div>
+        <div class="checkline">
+          <input id="tc-unknown" type="checkbox" class="t-unknown" data-note="tc-unote" />
+          <label for="tc-unknown">I don't know my exact birth time</label>
+        </div>
+        <p class="hint hint--warn" id="tc-unote" hidden>
+          Without a time you get the full planetary table with no Rising sign, Midheaven or houses — and the Moon is computed for noon with a sign-change warning.
+        </p>
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary btn-lg"><span class="btn-icon" aria-hidden="true">&#10022;</span><span class="btn-label">Cast my chart</span><span class="spinner" aria-hidden="true"></span></button>
+        </div>
+      </form>
+      <p class="t-status" id="tc-status" role="status" hidden></p>
+      <div id="tc-result" hidden></div>
+
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>What this calculator computes</h2>
+          <p>For your birth date, time and place the engine evaluates the ecliptic longitude of the Sun, Moon, all seven classical-and-modern planets from Mercury through Pluto, the North Node, Chiron and Lilith, plus the Ascendant and Midheaven when a birth time is given. Each position is expressed in its zodiac sign and degree, and when a time is present, placed in its whole-sign house. Retrograde status is computed by comparing each planet's longitude half a day either side of your birth moment — the same definition professional ephemerides use, rather than a lookup table.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>How to read the table — in order</h2>
+          <p>Start with the Big Three at the top: Sun (identity), Moon (instinct), Rising (lens). Then work down the table in three passes. First pass, read only the signs — they describe the cast of characters. Second pass, add the houses — they assign each character a stage, the life area where it performs. Third pass, add the retrograde markers: an inner planet retrograde at birth is read as that function turned inward and reviewed before being expressed. The <a href="/learn/how-to-read-your-birth-chart/">how-to-read-your-birth-chart guide</a> walks this method with worked examples.</p>
+        </div>
+      </div>
+      <div class="glass legal-card" style="margin-top:clamp(1.75rem,3.5vw,2.5rem)">
+        <div class="legal-body">
+          <h2>From snapshot to interactive wheel</h2>
+          <p>This table is the summary; the <a href="/#calculator">full app</a> is the instrument. One click opens the interactive chart wheel with your exact positions: switch between whole-sign, equal and Placidus house systems, toggle asteroid visibility, explore the aspect grid and the pattern detector that flags stelliums, grand trines, T-squares and yods, and open any placement for its full reading. Your data never leaves the browser in either view.</p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Birth Chart Calculator: your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq1" id="tq1btn">
+            <span>What is a natal chart, in one paragraph?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq1" role="region" aria-labelledby="tq1btn" hidden>
+            <p>A map of the sky at your birth moment as seen from your birthplace: every planet's zodiac sign, degree and house, plus the horizon angles. Astrologers read it as a system — signs say what, houses say where, aspects say how the parts talk to each other.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq2" id="tq2btn">
+            <span>Which house system does this use?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq2" role="region" aria-labelledby="tq2btn" hidden>
+            <p>The table uses whole-sign houses — the historically primary system and the most robust when birth times are approximate. The interactive app also offers equal and Placidus, with a warning when Placidus breaks down at extreme latitudes.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq3" id="tq3btn">
+            <span>What does a retrograde planet mean in a natal chart?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq3" role="region" aria-labelledby="tq3btn" hidden>
+            <p>It is an optical condition — the planet appears to move backward because Earth is overtaking it in orbit. In a natal reading, that planet's function tends to run inward first, reviewed before expressed. About one in five charts has Mercury retrograde, so it is not an anomaly.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq4" id="tq4btn">
+            <span>Why do Chiron and Lilith appear here but not on some other tools?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq4" role="region" aria-labelledby="tq4btn" hidden>
+            <p>They are computed points rather than visible planets, and many free calculators skip them. Chiron uses a simplified model reliable across 1900–2100; Lilith here is mean Black Moon Lilith. Both can be toggled in the full app.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Continue with the other tools</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>Sun Sign Calculator</h2>
+          <p>Date only — with cusp-day detection and the exact degree.</p>
+          <a class="btn btn-ghost" href="/sun-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9650;</span>
+          <h2>Aspect Calculator</h2>
+          <p>Every aspect in your chart with exact orbs, tightest first.</p>
+          <a class="btn btn-ghost" href="/aspects-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9829;</span>
+          <h2>Synastry Calculator</h2>
+          <p>Two charts compared across five scored categories.</p>
+          <a class="btn btn-ghost" href="/synastry-calculator">Open the tool</a>
+        </article>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>This is the summary — the wheel is the experience</h2>
+        <p>Open the interactive chart with your positions pre-loaded: house systems, aspects, patterns and shareable cards, all computed locally.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the full calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Browse the Learn hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/astro-core.js" defer></script>
+<script src="/page.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

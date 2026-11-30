@@ -1,0 +1,9 @@
+# Celestial Big Three — robots.txt
+# Canonical host: https://celestial-big-three.pages.dev
+# If you connect a custom domain later, update the Sitemap line (and the
+# canonical URLs in the HTML files and sitemap.xml) to the new host.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://celestial-big-three.pages.dev/sitemap.xml

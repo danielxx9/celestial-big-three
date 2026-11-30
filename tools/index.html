@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Free Astrology Tools — Every Calculator in One Place</title>
+<meta name="description" content="Seven free astrology calculators: Sun, Moon and Rising signs, the full birth chart, aspects, synastry compatibility and celebrity chart matches. No sign-up." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/tools/" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Free Astrology Tools — Every Calculator in One Place" />
+<meta property="og:description" content="Seven free astrology calculators: Sun, Moon and Rising signs, the full birth chart, aspects, synastry compatibility and celebrity chart matches. No sign-up." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/tools/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/tools-hub.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Free astrology tools — Celestial Big Three calculators" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Free Astrology Tools — Every Calculator in One Place" />
+<meta name="twitter:description" content="Seven free astrology calculators: Sun, Moon and Rising signs, the full birth chart, aspects, synastry compatibility and celebrity chart matches. No sign-up." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/tools-hub.png" />
+<meta name="twitter:image:alt" content="Free astrology tools — Celestial Big Three calculators" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Free Astrology Tools \u2014 Celestial Big Three",
+  "url": "https://celestial-big-three.pages.dev/tools/",
+  "description": "Seven free astrology calculators: Sun, Moon and Rising signs, the full birth chart, aspects, synastry compatibility and celebrity chart matches. No sign-up.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "hasPart": [
+    {
+      "@type": "WebApplication",
+      "name": "Sun Sign Calculator",
+      "url": "https://celestial-big-three.pages.dev/sun-sign-calculator",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Moon Sign Calculator",
+      "url": "https://celestial-big-three.pages.dev/moon-sign-calculator",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Rising Sign Calculator",
+      "url": "https://celestial-big-three.pages.dev/rising-sign-calculator",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Birth Chart Calculator",
+      "url": "https://celestial-big-three.pages.dev/birth-chart-calculator",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Aspect Calculator",
+      "url": "https://celestial-big-three.pages.dev/aspects-calculator",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Synastry Calculator",
+      "url": "https://celestial-big-three.pages.dev/synastry-calculator",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Celebrity Big Three Match",
+      "url": "https://celestial-big-three.pages.dev/celebrity-match",
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Full Natal Chart & Synastry App",
+      "url": "https://celestial-big-three.pages.dev/",
+      "isAccessibleForFree": true
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://celestial-big-three.pages.dev/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Tools",
+      "item": "https://celestial-big-three.pages.dev/tools/"
+    }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Are these tools really free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes \u2014 every calculator on this site is free with no account, no advertising and no data collection. The pages pair each tool with a plain-language explanation of the method, so you know exactly what was computed and how."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the calculations?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Sun uses the standard low-precision solar series (under 0.01\u00b0 of error), the Moon a truncated ELP-2000 series accurate to roughly 0.02\u00b0, and the planets low-precision elements with the main perturbation terms. Time zones use the full historical IANA rules your browser ships with."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do the tools share my birth data?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every calculation runs locally in your browser \u2014 there is no upload and no server round-trip. Only a theme preference and (in the full app) profiles you explicitly save are stored locally, and the privacy page explains how to erase them."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<noscript><div class="noscript-banner">These calculators require JavaScript — the astronomy runs locally in your browser.</div></noscript>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Tools</span></nav>
+      <div class="section-head" style="margin-bottom:clamp(2rem,4vw,3rem)">
+        <p class="eyebrow">Free tools · one honest engine</p>
+        <h1>Every <span class="grad-text">Calculator</span>, One Page</h1>
+        <p class="subheading">
+          Seven focused calculators share one astronomy engine and one design: compute the real thing, read the method, understand the result. Nothing uploads, nothing paywalls, nothing pretends a quiz is a calculation.
+        </p>
+      </div>
+
+      <div class="glass legal-card">
+        <div class="legal-body">
+          <h2>One engine, seven doors</h2>
+          <p>
+            Every tool on this page runs on the same astronomy core that powers the
+            <a href="/#calculator">main calculator</a>: a truncated ELP-2000 lunar series accurate to
+            about 0.02&deg;, the standard low-precision solar series, Schlyter planetary elements with
+            the main perturbation terms, and your browser's full historical IANA timezone database for
+            the offset in force on your birth date. What changes between the pages is focus — each one
+            computes one thing properly, explains its method in plain language, and hands you back an
+            answer you can cross-check anywhere.
+          </p>
+          <p>
+            Everything computes locally: no account, no upload, no server round-trip. If a quiz site
+            and this page ever disagree about your chart, trust the one that shows its degrees.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:0">
+        <h2>The seven calculators</h2>
+        <p class="subheading">Each tool page is a complete experience: compute, read the method, understand the result.</p>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:1rem;margin-top:2rem">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>Sun Sign Calculator</h2>
+          <p>Your exact Sun sign and degree from a birth date alone — with cusp-day detection that names both signs.</p>
+          <a class="btn btn-ghost" href="/sun-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>Moon Sign Calculator</h2>
+          <p>The fastest body in the chart, computed with historical time zones and a sign-change warning.</p>
+          <a class="btn btn-ghost" href="/moon-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#8599;</span>
+          <h2>Rising Sign Calculator</h2>
+          <p>The two-hour Ascendant from exact coordinates — the sign that decides your houses.</p>
+          <a class="btn btn-ghost" href="/rising-sign-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>Birth Chart Calculator</h2>
+          <p>Every planet, sign, degree and house in one table, then one click to the interactive wheel.</p>
+          <a class="btn btn-ghost" href="/birth-chart-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9650;</span>
+          <h2>Aspect Calculator</h2>
+          <p>Every major aspect with its exact orb, sorted tightest first — your chart's headline geometry.</p>
+          <a class="btn btn-ghost" href="/aspects-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9829;</span>
+          <h2>Synastry Calculator</h2>
+          <p>Two charts scored across romance, communication, chemistry, trust and long-term potential.</p>
+          <a class="btn btn-ghost" href="/synastry-calculator">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9733;</span>
+          <h2>Celebrity Big Three Match</h2>
+          <p>Famous charts that share your combination, plus a rarity estimate from observed birth frequencies.</p>
+          <a class="btn btn-ghost" href="/celebrity-match">Open the tool</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9737;</span>
+          <h2>The Full App</h2>
+          <p>The flagship experience: interactive chart wheel, patterns, saved profiles, share studio and the synastry studio.</p>
+          <a class="btn btn-primary" href="/#calculator">Open the app</a>
+        </article>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Questions about the tools</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq1" id="tq1btn">
+            <span>Are these tools really free?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq1" role="region" aria-labelledby="tq1btn" hidden>
+            <p>Yes — every calculator on this site is free with no account, no advertising and no data collection. The pages pair each tool with a plain-language explanation of the method, so you know exactly what was computed and how.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq2" id="tq2btn">
+            <span>How accurate are the calculations?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq2" role="region" aria-labelledby="tq2btn" hidden>
+            <p>The Sun uses the standard low-precision solar series (under 0.01° of error), the Moon a truncated ELP-2000 series accurate to roughly 0.02°, and the planets low-precision elements with the main perturbation terms. Time zones use the full historical IANA rules your browser ships with.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="tq3" id="tq3btn">
+            <span>Do the tools share my birth data?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="tq3" role="region" aria-labelledby="tq3btn" hidden>
+            <p>No. Every calculation runs locally in your browser — there is no upload and no server round-trip. Only a theme preference and (in the full app) profiles you explicitly save are stored locally, and the privacy page explains how to erase them.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Start with the Big Three</h2>
+        <p>Sun, Moon and Rising in one pass — then every other tool on this page is already computed for you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Browse the Learn hub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/" aria-current="page">Tools</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/astro-core.js" defer></script>
+<script src="/page.js" defer></script>
+<script src="/tools.js" defer></script>
+</body>
+</html>

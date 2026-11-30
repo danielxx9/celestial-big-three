@@ -1,0 +1,16 @@
+{
+  "name": "Celestial Big Three",
+  "short_name": "Big Three",
+  "description": "Discover your Sun, Moon and Rising signs with a full natal chart wheel, aspects, and chart patterns.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0B1C",
+  "theme_color": "#0A0B1C",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

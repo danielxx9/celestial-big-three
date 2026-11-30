@@ -1,0 +1,26 @@
+# Celestial Big Three — Cloudflare Pages redirects
+#
+# Hash routes such as #/sun-in-leo or #Aries-Taurus-Gemini are handled
+# client-side by script.js and are never sent to the server. Query parameters
+# on share/challenge links (e.g. ?challenge=1&d=1990-06-15&n=...) must pass
+# through untouched — the rules below are exact-path matches, so they cannot
+# interfere with them.
+#
+# The twelve rules below are PROXIES (status 200): they serve the content of
+# the .html file at the clean URL without changing the address bar. Cloudflare
+# Pages does this automatically by default ("pretty URLs"), but declaring the
+# rules keeps /about, /privacy, /terms, /contact, /donate and the seven
+# standalone tool pages working even if that setting is ever changed. The
+# canonical URLs in the pages and the sitemap use the clean forms.
+/about /about.html 200
+/privacy /privacy.html 200
+/terms /terms.html 200
+/contact /contact.html 200
+/donate /donate.html 200
+/sun-sign-calculator /sun-sign-calculator.html 200
+/moon-sign-calculator /moon-sign-calculator.html 200
+/rising-sign-calculator /rising-sign-calculator.html 200
+/birth-chart-calculator /birth-chart-calculator.html 200
+/aspects-calculator /aspects-calculator.html 200
+/synastry-calculator /synastry-calculator.html 200
+/celebrity-match /celebrity-match.html 200

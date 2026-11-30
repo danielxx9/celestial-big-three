@@ -1,0 +1,7 @@
+# wrangler.toml — Cloudflare Pages project configuration.
+# Only needed for CLI deploys (npx wrangler pages deploy) or the optional
+# GitHub Action in .github/workflows/deploy.yml. The built-in Git integration
+# (repository connected in the Cloudflare dashboard) does NOT read this file —
+# its build settings live in the dashboard instead.
+name = "celestial-big-three"
+pages_build_output_dir = "."

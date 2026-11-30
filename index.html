@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sun, Moon &amp; Rising Sign Calculator — Free Natal Chart &amp; Synastry</title>
+<meta name="description" content="Calculate your Sun, Moon and Rising signs, explore your full natal chart, and compare compatibility with anyone. All computed locally in your browser." />
+<meta name="keywords" content="sun moon rising calculator, big three astrology calculator, rising sign calculator, natal chart calculator, synastry calculator, compatibility, retrograde, chiron" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (this file: canonical + og:url; also robots.txt and
+  sitemap.xml). See README.md → "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/" id="canonicalLink" />
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="Sun, Moon &amp; Rising Sign Calculator — Free Natal Chart &amp; Synastry" />
+<meta property="og:description" content="Calculate your Sun, Moon and Rising signs, explore your full natal chart, and compare compatibility with anyone. All computed locally in your browser." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sun, Moon &amp; Rising Sign Calculator — Free Natal Chart &amp; Synastry" />
+<meta name="twitter:description" content="Calculate your Sun, Moon and Rising signs, explore your full natal chart, and compare compatibility with anyone. All computed locally in your browser." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og-image.png" />
+<meta name="twitter:image:alt" content="Celestial Big Three — Sun, Moon &amp; Rising sign calculator" />
+
+<link rel="preconnect" href="https://api.qrserver.com" crossorigin />
+<link rel="dns-prefetch" href="https://geocoding-api.open-meteo.com" />
+<link rel="preload" href="fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="fonts.css" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Celestial Big Three - Natal Chart & Synastry Calculator",
+  "alternateName": "Celestial Big Three",
+  "url": "https://celestial-big-three.pages.dev/",
+  "description": "Calculate your Sun, Moon and Rising signs, explore your full natal chart, and compare compatibility with anyone. All computed locally in your browser.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript. Requires a modern browser with ECMAScript 2020 support.",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What are the Big Three in astrology?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Big Three commonly refers to the Sun, Moon and Rising (Ascendant) signs. Together they give a quick, readable snapshot of your core identity, emotional nature and outward style." }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I calculate just from my birth date?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your birth date alone is enough for the Sun and (approximate) Moon sign. Adding your exact birth time and birthplace unlocks your Rising sign, all house cusps, the full chart wheel, and precise Moon placement." }
+    },
+    {
+      "@type": "Question",
+      "name": "Why do I need my birth time?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The birth time drives the Ascendant and every house cusp. The Rising sign changes roughly every two hours, so a small timing error can shift your entire house framework." }
+    },
+    {
+      "@type": "Question",
+      "name": "How does the historical DST handling work?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Your browser ships the full IANA timezone database, including historical DST rules. This calculator uses it to determine the exact UTC offset that applied at your birth moment — not today's offset. If your birth time fell in a DST transition, the app detects it and asks you to disambiguate." }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate are the calculations?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The Sun uses the standard low-precision solar series (under 0.01° of error). The Moon uses a truncated ELP-2000 series accurate to roughly 0.02°. The planets use Schlyter's low-precision elements with the main perturbation terms. Chiron uses a simplified linear-elements model that is reliable between 1900–2100. The Ascendant and houses depend entirely on the accuracy of your birth time and coordinates." }
+    },
+    {
+      "@type": "Question",
+      "name": "How is compatibility scored?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Synastry scores combine the angular relationships between both charts. Each category uses weighted planet pairs. Harmonious aspects raise the score, challenging aspects lower it, and conjunctions are treated as intense amplifiers. Tighter orbs score more heavily. The score is a conversation starter, not a verdict." }
+    }
+  ]
+}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<noscript>
+  <div class="noscript-banner">
+    This calculator requires JavaScript. Please enable it to calculate your Big Three.
+  </div>
+</noscript>
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">✦</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#calculator">Calculator</a>
+      <a href="#natal-chart">Natal Chart</a>
+      <a href="#patterns">Patterns</a>
+      <a href="#synastry">Synastry</a>
+      <a href="#celebrities">Celebrities</a>
+      <a href="#zodiac">Zodiac</a>
+      <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a>
+      <a href="/about">About</a>
+    </nav>
+    <div class="header-actions">
+      <button id="savedBtn" class="icon-btn" type="button" aria-haspopup="dialog" aria-label="Open saved profiles">
+        <span aria-hidden="true">🗂</span><span class="icon-btn-label">Saved</span>
+      </button>
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">☾</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" id="hero">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">Your Cosmic Blueprint</p>
+        <h1>Discover Your <span class="grad-text">Sun, Moon &amp; Rising</span> Signs</h1>
+        <p class="hero-lead">
+          The Big Three are the cornerstones of your natal chart. Enter your birth details and we'll
+          compute your Big Three, your full planetary positions, houses, aspects and chart patterns —
+          plus synastry with anyone. All locally, all shareable with a link.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#calculator"><span aria-hidden="true">✦</span> Start Discovering</a>
+          <button class="btn btn-ghost" type="button" id="heroSampleBtn"><span aria-hidden="true">★</span> Try a sample</button>
+        </div>
+        <p class="hero-note"><span aria-hidden="true">⚙</span> Real astronomical positions · Retrograde-aware · Historical DST · Nothing sent to a server</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit-ring orbit-ring--outer">
+          <span class="orbit-glyph" style="--i:0">♈</span><span class="orbit-glyph" style="--i:1">♉</span>
+          <span class="orbit-glyph" style="--i:2">♊</span><span class="orbit-glyph" style="--i:3">♋</span>
+          <span class="orbit-glyph" style="--i:4">♌</span><span class="orbit-glyph" style="--i:5">♍</span>
+          <span class="orbit-glyph" style="--i:6">♎</span><span class="orbit-glyph" style="--i:7">♏</span>
+          <span class="orbit-glyph" style="--i:8">♐</span><span class="orbit-glyph" style="--i:9">♑</span>
+          <span class="orbit-glyph" style="--i:10">♒</span><span class="orbit-glyph" style="--i:11">♓</span>
+        </div>
+        <div class="orbit-ring orbit-ring--mid"></div>
+        <div class="orbit-ring orbit-ring--inner"></div>
+        <div class="hero-core">
+          <span class="core-sun">☉</span><span class="core-moon">☽</span><span class="core-asc">ASC</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="calculator" aria-labelledby="calcTitle">
+    <div class="container">
+      <form id="birthForm" class="glass calc-card" novalidate>
+        <div class="challenge-banner" id="challengeBanner" hidden>
+          <div class="challenge-icon" aria-hidden="true">⚔</div>
+          <div class="challenge-body">
+            <h2 id="challengeTitle">You've been challenged</h2>
+            <p id="challengeText">Enter your birth details to see how compatible you are.</p>
+          </div>
+          <button class="btn btn-primary" type="button" id="challengeDismiss">Got it</button>
+        </div>
+
+        <div class="calc-head">
+          <h2 id="calcTitle">Enter Your Birth Details</h2>
+          <p>Start with just your date — add a time and place to unlock your Rising sign and full chart.</p>
+        </div>
+        <div class="form-grid">
+          <div class="field" data-field="name">
+            <label for="name">Your Name <span class="opt">optional</span></label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" />
+            <p class="error" id="nameError" role="alert"></p>
+          </div>
+          <div class="field" data-field="birthDate">
+            <label for="birthDate">Birth Date <span class="req" aria-hidden="true">*</span></label>
+            <input id="birthDate" name="birthDate" type="date" required aria-describedby="birthDateError" />
+            <p class="error" id="birthDateError" role="alert"></p>
+          </div>
+          <div class="field" data-field="birthTime">
+            <label for="birthTime">Birth Time <span class="opt">for Rising &amp; houses</span></label>
+            <input id="birthTime" name="birthTime" type="time" step="60" aria-describedby="birthTimeError" />
+            <p class="hint">Your exact birth time drives the Rising sign and house cusps.</p>
+            <p class="error" id="birthTimeError" role="alert"></p>
+          </div>
+          <div class="field" data-field="birthPlace">
+            <label for="birthPlace">Birth City <span class="opt">for Rising &amp; houses</span></label>
+            <input id="birthPlace" name="birthPlace" type="text" list="cityList"
+                   placeholder="e.g. Kanpur, India or any town" autocomplete="address-level2"
+                   aria-describedby="birthPlaceError" />
+            <datalist id="cityList"></datalist>
+            <p class="error" id="birthPlaceError" role="alert"></p>
+          </div>
+          <div class="field field--full" data-field="timezone">
+            <label for="timezone">Time Zone</label>
+            <select id="timezone" name="timezone"></select>
+            <p class="hint" id="tzHint">Auto-detected from your birth city. Historical DST rules are applied automatically.</p>
+          </div>
+        </div>
+
+        <div id="dstPrompt" class="dst-prompt" hidden aria-live="polite"></div>
+
+        <details class="advanced" id="advancedPanel">
+          <summary>Location not found? Enter coordinates manually</summary>
+          <div class="advanced-body">
+            <div class="field">
+              <label for="manualLat">Latitude <span class="opt">−90 to 90</span></label>
+              <input id="manualLat" type="number" step="0.0001" min="-90" max="90" placeholder="e.g. 28.6139" />
+            </div>
+            <div class="field">
+              <label for="manualLon">Longitude <span class="opt">−180 to 180</span></label>
+              <input id="manualLon" type="number" step="0.0001" min="-180" max="180" placeholder="e.g. 77.2090" />
+            </div>
+            <p class="hint">East longitudes are positive, west longitudes are negative. When both fields are valid they override the city lookup.</p>
+          </div>
+        </details>
+
+        <div class="checkline">
+          <input id="unknownTime" type="checkbox" />
+          <label for="unknownTime">I don't know my exact birth time</label>
+        </div>
+        <p class="hint hint--warn" id="unknownTimeNote" hidden>
+          Without a reliable birth time we will <strong>not</strong> display a Rising sign or houses.
+          The Moon sign is calculated for 12:00 noon and may be off if the Moon changed signs that day.
+        </p>
+
+        <div class="engine-note" id="engineNote" role="note"></div>
+
+        <div class="calc-actions">
+          <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            <span class="btn-label">Reveal My Big Three</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="sampleBtn"><span aria-hidden="true">★</span> Try a sample</button>
+          <button type="button" class="btn btn-ghost" id="resetBtn">Clear form</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section section--results" id="results" hidden aria-labelledby="resultsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Reveal</p>
+        <h2 id="resultsTitle">Your Cosmic Big Three</h2>
+        <p class="subheading" id="resultsGreeting"></p>
+      </div>
+      <div class="result-grid" id="resultGrid"></div>
+
+      <article class="tagline-card" id="taglineCard" hidden>
+        <div class="tagline-video-badge"><span aria-hidden="true">▶</span> Shareable</div>
+        <p class="tagline-eyebrow">Your Big Three, in one sentence</p>
+        <p class="tagline-body" id="taglineBody"></p>
+        <div class="tagline-actions">
+          <button class="btn btn-primary" type="button" id="studioFromTaglineBtn">
+            <span aria-hidden="true">✦</span> Share Studio
+          </button>
+          <button class="btn btn-soft" type="button" id="makeVideoBtn">
+            <span aria-hidden="true">▶</span> Make a video
+          </button>
+          <button class="btn btn-soft" type="button" id="copyTaglineBtn">
+            <span aria-hidden="true">⧉</span> Copy tagline
+          </button>
+          <button class="btn btn-soft" type="button" id="challengeBtn">
+            <span aria-hidden="true">⚔</span> Challenge a friend
+          </button>
+        </div>
+      </article>
+
+      <div class="rarity-block" id="rarityBlock" hidden>
+        <div class="rarity-meter" id="rarityMeter">
+          <div class="rarity-meter-inner">
+            <div class="rarity-meter-value" id="rarityValue">—</div>
+            <div class="rarity-meter-label">of people</div>
+          </div>
+        </div>
+        <div>
+          <h3 class="rarity-head" id="rarityHead">Your combination is rare</h3>
+          <div class="rarity-tier" id="rarityTier">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="rarityTierLabel">Common</span>
+          </div>
+          <p class="rarity-sub" id="raritySub"></p>
+          <h4 style="font-family:var(--font-body);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-subtle);margin:1rem 0 .35rem;font-weight:700">You share this with</h4>
+          <div class="celebrity-list" id="celebrityList"></div>
+        </div>
+      </div>
+
+      <div class="upsell-cta" id="upsellCta" hidden>
+        <div class="upsell-icon" aria-hidden="true">☽</div>
+        <div class="upsell-body">
+          <h3 id="upsellTitle">Unlock your Rising sign</h3>
+          <p id="upsellText">Add your exact birth time and birthplace to reveal your Ascendant, house cusps, full chart wheel and chart patterns.</p>
+        </div>
+        <button class="btn btn-primary" id="upsellBtn" type="button">Complete my chart →</button>
+      </div>
+
+      <div class="engine-note is-demo" id="chironNote" hidden style="margin-top:1.25rem">
+        <span aria-hidden="true">!</span>
+        <span>Chiron's orbit is approximated for dates outside 1900–2100, so its position may be off by several degrees. All other placements are unaffected.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="natal-chart" hidden aria-labelledby="chartTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Full Chart</p>
+        <h2 id="chartTitle">Your Natal Chart</h2>
+        <p class="subheading">Planetary positions, house cusps, retrogrades and aspects — computed from your birth moment.</p>
+      </div>
+
+      <div class="body-filter" id="bodyFilter" role="group" aria-label="Toggle additional points">
+        <button type="button" class="filter-chip" data-body="chiron" style="--fc-color:#8ED1FC"><span class="fc-dot"></span>Chiron</button>
+        <button type="button" class="filter-chip" data-body="lilith" style="--fc-color:#C56CF0"><span class="fc-dot"></span>Lilith</button>
+        <button type="button" class="filter-chip" data-body="vertex" style="--fc-color:#F5C76B"><span class="fc-dot"></span>Vertex</button>
+        <button type="button" class="filter-chip" data-body="pof" style="--fc-color:#65E6A5"><span class="fc-dot"></span>Fortune</button>
+      </div>
+
+      <div class="tab-bar" role="tablist" aria-label="Chart views">
+        <button class="tab-btn" role="tab" aria-selected="true" data-tab="wheel" id="tab-wheel" aria-controls="panel-wheel">Chart Wheel</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="planets" id="tab-planets" aria-controls="panel-planets">Planets</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="houses" id="tab-houses" aria-controls="panel-houses">Houses</button>
+      </div>
+
+      <div role="tabpanel" id="panel-wheel" aria-labelledby="tab-wheel">
+        <div class="glass chart-wrap">
+          <div id="chartSvgWrap"></div>
+        </div>
+        <div class="glass" style="padding:1.4rem;margin-top:1.2rem">
+          <div style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">
+            <div>
+              <label for="houseSystem" style="font-size:.76rem;font-weight:600;letter-spacing:.04em;
+                text-transform:uppercase;color:var(--text-subtle);margin-right:.6rem">House system</label>
+              <select id="houseSystem" style="padding:.5rem .9rem;border-radius:var(--r-sm);
+                border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.86rem">
+                <option value="whole">Whole Sign</option>
+                <option value="equal">Equal House</option>
+                <option value="placidus">Placidus</option>
+              </select>
+            </div>
+            <p class="muted" style="margin:0;font-size:.8rem;max-width:60ch">
+              Whole Sign places each sign in one house. Equal House keeps 30° cusps from the Ascendant.
+              Placidus uses time-based division of the semi-arcs.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-planets" aria-labelledby="tab-planets" hidden>
+        <div class="glass" style="padding:clamp(1.2rem,2.5vw,2rem);overflow-x:auto">
+          <table class="data-table" id="planetsTable">
+            <thead>
+              <tr><th></th><th>Planet</th><th>Sign</th><th>Degree</th><th>House</th><th>Motion</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-houses" aria-labelledby="tab-houses" hidden>
+        <div class="glass" style="padding:clamp(1.2rem,2.5vw,2rem);overflow-x:auto">
+          <table class="data-table" id="housesTable">
+            <thead>
+              <tr><th>House</th><th>Cusp</th><th>Sign</th><th>Degree</th><th>Ruled by</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="aspects" hidden aria-labelledby="aspectsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Geometry</p>
+        <h2 id="aspectsTitle">Planetary Aspects</h2>
+        <p class="subheading">Angular relationships between planets — the grammar of your chart.</p>
+      </div>
+      <div class="glass" style="padding:clamp(1.2rem,2.5vw,2rem)">
+        <div class="aspects-grid" id="aspectsGrid"></div>
+        <p class="muted" style="margin-top:1.4rem;font-size:.8rem;text-align:center">
+          Orbs: Conjunction 8° · Opposition 8° · Trine 7° · Square 6° · Sextile 4°
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="patterns" hidden aria-labelledby="patternsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Shape</p>
+        <h2 id="patternsTitle">Chart Patterns</h2>
+        <p class="subheading">Geometric configurations formed by your planets — the energetic architecture of your chart.</p>
+      </div>
+      <div class="glass" style="padding:clamp(1.2rem,2.5vw,2rem)">
+        <div class="patterns-grid" id="patternsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="synastry" hidden aria-labelledby="synastryTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Compare</p>
+        <h2 id="synastryTitle">Synastry — Compare Two Charts</h2>
+        <p class="subheading">See how your chart interacts with someone else's. The result is instantly shareable.</p>
+      </div>
+
+      <div class="synastry-intro">
+        <span aria-hidden="true">✦</span>
+        <span>Enter a second person's birth details to reveal compatibility across romance, communication, trust, chemistry and long-term potential.</span>
+      </div>
+
+      <form id="synastryForm" class="glass synastry-form" novalidate>
+        <h3>Second Person</h3>
+        <p class="syn-intro">Use their exact birth time for the most accurate Rising sign and house overlays.</p>
+
+        <div class="form-grid">
+          <div class="field" data-field="s-name">
+            <label for="s-name">Their Name <span class="opt">optional</span></label>
+            <input id="s-name" type="text" placeholder="e.g. Alex" autocomplete="off" />
+          </div>
+          <div class="field" data-field="s-birthDate">
+            <label for="s-birthDate">Birth Date <span class="req" aria-hidden="true">*</span></label>
+            <input id="s-birthDate" type="date" required />
+            <p class="error" id="s-birthDateError" role="alert"></p>
+          </div>
+          <div class="field" data-field="s-birthTime">
+            <label for="s-birthTime">Birth Time <span class="req" aria-hidden="true">*</span></label>
+            <input id="s-birthTime" type="time" step="60" required />
+            <p class="error" id="s-birthTimeError" role="alert"></p>
+          </div>
+          <div class="field" data-field="s-birthPlace">
+            <label for="s-birthPlace">Birth City <span class="req" aria-hidden="true">*</span></label>
+            <input id="s-birthPlace" type="text" list="cityList"
+                   placeholder="e.g. London, United Kingdom" autocomplete="off" required />
+            <p class="error" id="s-birthPlaceError" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="calc-actions" style="margin-top:1.4rem">
+          <button type="submit" class="btn btn-primary" id="synastrySubmitBtn">
+            <span class="btn-icon" aria-hidden="true">✦</span>
+            <span class="btn-label">Compare Charts</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="synastryResetBtn">Reset</button>
+        </div>
+      </form>
+
+      <div class="synastry-results" id="synastryResults" hidden>
+        <div class="glass" style="padding:clamp(1.4rem,3vw,2rem)">
+          <div class="score-grid" id="scoreGrid"></div>
+          <div class="synastry-aspects">
+            <h4>Strongest Connections</h4>
+            <div class="synastry-aspect-list" id="strongConnections"></div>
+          </div>
+          <div class="synastry-aspects" style="margin-top:1.6rem">
+            <h4>Growth Edges</h4>
+            <div class="synastry-aspect-list" id="growthEdges"></div>
+          </div>
+        </div>
+        <div class="glass actions-bar" style="margin-top:1.2rem">
+          <div class="actions-buttons">
+            <div class="download-wrap">
+              <label for="synDownloadFormat">Format</label>
+              <select id="synDownloadFormat">
+                <option value="square">Square 1:1</option>
+                <option value="story">Story 9:16</option>
+                <option value="wide">Wide 16:9</option>
+              </select>
+              <button class="btn btn-soft" type="button" id="synDownloadBtn"><span aria-hidden="true">⤓</span> Download</button>
+            </div>
+            <button class="btn btn-soft" type="button" id="synCopyBtn"><span aria-hidden="true">⧉</span> Copy Scores</button>
+            <button class="btn btn-soft" type="button" id="synShareBtn"><span aria-hidden="true">↗</span> Share</button>
+            <button class="btn btn-ghost" type="button" id="synStartOverBtn"><span aria-hidden="true">↺</span> New Comparison</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="celebrities" hidden aria-labelledby="celebTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Match</p>
+        <h2 id="celebTitle">Celebrity Matches</h2>
+        <p class="subheading">Compare any Sun, Moon and Rising combination against our database of famous charts. Adjust any dropdown to explore.</p>
+      </div>
+      <div class="glass" style="padding:clamp(1.4rem,3vw,2rem)">
+        <div class="celeb-matcher">
+          <div class="celeb-selects">
+            <div class="field"><label for="celebSun">Sun</label><select id="celebSun"></select></div>
+            <div class="field"><label for="celebMoon">Moon</label><select id="celebMoon"></select></div>
+            <div class="field"><label for="celebRising">Rising</label><select id="celebRising"></select></div>
+          </div>
+          <div class="celebrity-list" id="celebMatchList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cosmic-profile" hidden aria-labelledby="profileTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">The Blend</p>
+        <h2 id="profileTitle">Your Cosmic Personality Mix</h2>
+        <p class="subheading">How the three luminaries of your chart distribute across elements and modalities.</p>
+      </div>
+      <div class="profile-grid">
+        <article class="glass profile-card">
+          <h3>Element Balance</h3>
+          <p class="muted">Fire, Earth, Air and Water across your Big Three.</p>
+          <div class="bars" id="elementBars"></div>
+        </article>
+        <article class="glass profile-card">
+          <h3>Modality Balance</h3>
+          <p class="muted">Cardinal, Fixed and Mutable — how you initiate and sustain.</p>
+          <div class="donut-wrap">
+            <div class="donut" id="modalityDonut" role="img" aria-label="Modality distribution"></div>
+            <ul class="donut-legend" id="modalityLegend"></ul>
+          </div>
+        </article>
+        <article class="glass profile-card profile-card--wide">
+          <h3>The Big Three Blend</h3>
+          <p class="muted">Your inner self, your emotional world and your outer mask.</p>
+          <div class="blend" id="blendDiagram"></div>
+          <p class="blend-summary" id="blendSummary"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="sign-details" hidden aria-labelledby="detailsTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Deep Dive</p>
+        <h2 id="detailsTitle">What Your Signs Mean</h2>
+        <p class="subheading">A closer look at each placement in your Big Three.</p>
+      </div>
+      <div class="details-grid" id="detailsGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="zodiac" aria-labelledby="zodiacTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Explore</p>
+        <h2 id="zodiacTitle">The Zodiac Wheel</h2>
+        <p class="subheading">Select any sign to explore its element, modality and meaning.</p>
+      </div>
+      <div class="zodiac-layout">
+        <div class="wheel-wrap">
+          <div class="wheel" id="zodiacWheel">
+            <div class="wheel-ring" aria-hidden="true"></div>
+            <div class="wheel-center" aria-hidden="true"><span>✦</span></div>
+          </div>
+        </div>
+        <aside class="glass zodiac-info" id="zodiacInfo" aria-live="polite">
+          <div class="zi-empty">
+            <span class="zi-glyph" aria-hidden="true">✧</span>
+            <p>Select a sign on the wheel to see its element, modality and meaning.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="actions" hidden aria-labelledby="actionsTitle">
+    <div class="container">
+      <div class="glass actions-bar">
+        <h2 id="actionsTitle" class="actions-title">Save &amp; Share</h2>
+        <div class="actions-buttons">
+          <button class="btn btn-primary" type="button" id="openShareStudioBtn"><span aria-hidden="true">✦</span> Open Share Studio</button>
+          <button class="btn btn-soft" type="button" id="copyLinkBtn"><span aria-hidden="true">🔗</span> Copy Share Link</button>
+          <button class="btn btn-soft" type="button" id="copyBtn"><span aria-hidden="true">⧉</span> Copy Results</button>
+          <button class="btn btn-soft" type="button" id="shareBtn"><span aria-hidden="true">↗</span> Share</button>
+          <div class="download-wrap">
+            <label for="downloadFormat">Format</label>
+            <select id="downloadFormat">
+              <option value="square">Square 1:1</option>
+              <option value="story">Story 9:16</option>
+              <option value="wide">Wide 16:9</option>
+              <option value="text">Minimal text</option>
+            </select>
+            <button class="btn btn-soft" type="button" id="downloadBtn"><span aria-hidden="true">⤓</span> Download</button>
+          </div>
+          <button class="btn btn-soft" type="button" id="printBtn"><span aria-hidden="true">🖨</span> Print</button>
+          <button class="btn btn-soft" type="button" id="saveProfileBtn"><span aria-hidden="true">★</span> Save Profile</button>
+          <button class="btn btn-ghost" type="button" id="startOverBtn"><span aria-hidden="true">↺</span> Start Over</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="learn" aria-labelledby="learnTitle">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Astrology Basics</p>
+        <h2 id="learnTitle">Understanding the Big Three</h2>
+        <p class="subheading">Short, plain-language explanations of the concepts behind your results.</p>
+      </div>
+      <div class="edu-grid">
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">☉</span>
+          <h3>What is the Sun sign?</h3>
+          <p>Your Sun sign is the zodiac position of the Sun at your birth. It describes your core identity, vitality and the self you are consciously growing into.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">☽</span>
+          <h3>What is the Moon sign?</h3>
+          <p>The Moon moves roughly 13° per day, changing signs every two to three days. It describes your emotional patterns, instinctive reactions and what makes you feel safe.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">ASC</span>
+          <h3>What is the Rising sign?</h3>
+          <p>The Ascendant is the degree of the zodiac rising on the eastern horizon at your birth moment. It shifts about every two hours, shaping first impressions and your outer style.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">℞</span>
+          <h3>What does retrograde mean?</h3>
+          <p>A planet appears to move backwards through the zodiac from Earth's perspective. This is an optical illusion caused by orbital speed differences, not an actual reversal. In astrology it's read as energy turned inward.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">✦</span>
+          <h3>What are chart patterns?</h3>
+          <p>When three or more planets form a recognizable geometric shape — a triangle, a cross, a finger — astrologers read it as a distinct energetic signature that shapes how the whole chart operates.</p>
+        </article>
+        <article class="glass edu-card">
+          <span class="edu-icon" aria-hidden="true">✧</span>
+          <h3>What is synastry?</h3>
+          <p>Synastry compares two birth charts by measuring the angular relationships between each person's planets. It reveals where two people naturally harmonize, and where they will grow through friction.</p>
+        </article>
+      </div>
+      <p style="text-align:center;margin-top:2rem">
+        <a class="link-btn" href="/learn/big-three-explained/">Want the full picture? Read the in-depth Big Three guide <span aria-hidden="true">&rarr;</span></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faqTitle">
+    <div class="container container--narrow">
+      <div class="section-head">
+        <p class="eyebrow">Questions</p>
+        <h2 id="faqTitle">Frequently Asked</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq1" id="faq1btn">
+            <span>What are the Big Three in astrology?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="faq1" role="region" aria-labelledby="faq1btn" hidden>
+            <p>The Big Three commonly refers to the Sun, Moon and Rising (Ascendant) signs. Together they give a quick, readable snapshot of your core identity, emotional nature and outward style.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq2" id="faq2btn">
+            <span>Can I calculate just from my birth date?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="faq2" role="region" aria-labelledby="faq2btn" hidden>
+            <p>Yes. Your birth date alone is enough for the Sun and (approximate) Moon sign. Adding your exact birth time and birthplace unlocks your Rising sign, all house cusps, the full chart wheel, and precise Moon placement.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq3" id="faq3btn">
+            <span>Why do I need my birth time?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="faq3" role="region" aria-labelledby="faq3btn" hidden>
+            <p>The birth time drives the Ascendant and every house cusp. The Rising sign changes roughly every two hours, so a small timing error can shift your entire house framework.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq4" id="faq4btn">
+            <span>How does the historical DST handling work?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="faq4" role="region" aria-labelledby="faq4btn" hidden>
+            <p>Your browser ships the full IANA timezone database, including historical DST rules. This calculator uses it to determine the exact UTC offset that applied at your birth moment — not today's offset. If your birth time fell in a DST transition, the app detects it and asks you to disambiguate.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq5" id="faq5btn">
+            <span>How accurate are the calculations?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="faq5" role="region" aria-labelledby="faq5btn" hidden>
+            <p>The Sun uses the standard low-precision solar series (under 0.01° of error). The Moon uses a truncated ELP-2000 series accurate to roughly 0.02°. The planets use Schlyter's low-precision elements with the main perturbation terms. Chiron uses a simplified linear-elements model that is reliable between 1900–2100. The Ascendant and houses depend entirely on the accuracy of your birth time and coordinates.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="faq6" id="faq6btn">
+            <span>How is compatibility scored?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="faq6" role="region" aria-labelledby="faq6btn" hidden>
+            <p>Synastry scores combine the angular relationships between both charts. Each category uses weighted planet pairs. Harmonious aspects raise the score, challenging aspects lower it, and conjunctions are treated as intense amplifiers. Tighter orbs score more heavily. The score is a conversation starter, not a verdict.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--privacy" aria-labelledby="privacyTitle">
+    <div class="container container--narrow">
+      <div class="glass privacy-card">
+        <h2 id="privacyTitle">Your privacy</h2>
+        <p>All astronomical calculations happen locally in your browser. Your birth details are never uploaded to our servers. When you enter a town that isn't in the built-in list, the app sends only the place name to Open-Meteo's public geocoding API to retrieve coordinates — no birth date, time or name is transmitted. Saved profiles and lookup results are stored only in this browser's <code>localStorage</code>. Shareable links encode your birth data in the URL — only share them with people you trust.</p>
+        <div class="privacy-card-actions">
+          <button class="btn btn-ghost" type="button" id="clearDataBtn">Clear all saved data</button>
+          <a class="btn btn-soft" href="/privacy">Full privacy policy</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">✦</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/" aria-current="page">Calculator</a>
+      <a href="/learn/">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<dialog class="modal" id="signModal" aria-labelledby="signModalTitle">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" id="signModalClose" aria-label="Close dialog">✕</button>
+    <div id="signModalBody"></div>
+  </div>
+</dialog>
+<dialog class="modal" id="savedModal" aria-labelledby="savedModalTitle">
+  <div class="modal-inner">
+    <button class="modal-close" type="button" id="savedModalClose" aria-label="Close dialog">✕</button>
+    <h2 id="savedModalTitle">Saved Profiles</h2>
+    <p class="muted">Stored locally in this browser. Maximum of five profiles.</p>
+    <div id="savedList" class="saved-list"></div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" id="clearProfilesBtn">Delete all profiles</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal share-studio-modal" id="shareStudioModal" aria-labelledby="shareStudioTitle">
+  <div class="modal-inner share-studio-inner">
+    <button class="modal-close" type="button" id="shareStudioClose" aria-label="Close dialog">✕</button>
+    <div class="share-studio">
+      <div class="share-studio-preview">
+        <div class="share-preview-frame" id="sharePreviewFrame" data-format="square">
+          <canvas id="sharePreviewCanvas" width="540" height="540"></canvas>
+          <span class="share-preview-hint">Live preview · updates instantly</span>
+        </div>
+      </div>
+      <div class="share-studio-controls">
+        <h2 id="shareStudioTitle">Share Studio</h2>
+        <p class="share-studio-sub">Make it yours. Then send it everywhere.</p>
+
+        <div class="ss-section">
+          <h3 class="ss-label">Format</h3>
+          <div class="ss-format-grid" id="ssFormatGrid">
+            <button type="button" class="ss-format-btn is-on" data-format="square">
+              <span class="ss-format-shape ss-shape-square"></span>
+              <span class="ss-format-name">Square</span>
+              <span class="ss-format-note">Feed</span>
+            </button>
+            <button type="button" class="ss-format-btn" data-format="story">
+              <span class="ss-format-shape ss-shape-story"></span>
+              <span class="ss-format-name">Story</span>
+              <span class="ss-format-note">IG · TikTok</span>
+            </button>
+            <button type="button" class="ss-format-btn" data-format="wide">
+              <span class="ss-format-shape ss-shape-wide"></span>
+              <span class="ss-format-name">Wide</span>
+              <span class="ss-format-note">X · FB</span>
+            </button>
+            <button type="button" class="ss-format-btn" data-format="text">
+              <span class="ss-format-shape ss-shape-text"></span>
+              <span class="ss-format-name">Minimal</span>
+              <span class="ss-format-note">Text</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="ss-section">
+          <h3 class="ss-label">Theme</h3>
+          <div class="ss-theme-grid" id="ssThemeGrid"></div>
+          <button type="button" class="ss-surprise" id="ssSurpriseBtn">✦ Surprise me</button>
+        </div>
+
+        <div class="ss-section">
+          <h3 class="ss-label">Caption</h3>
+          <textarea class="ss-caption" id="ssCaption" rows="4" spellcheck="true"></textarea>
+          <p class="ss-hint">Copied alongside the image when you use the platform buttons below.</p>
+        </div>
+
+        <div class="ss-section">
+          <h3 class="ss-label">Download</h3>
+          <div class="ss-primary-actions">
+            <button type="button" class="btn btn-primary" id="ssDownloadBtn">
+              <span aria-hidden="true">⤓</span> Save image
+            </button>
+            <button type="button" class="btn btn-soft" id="ssVideoBtn">
+              <span aria-hidden="true">▶</span> Make video
+            </button>
+          </div>
+          <p class="ss-qr-note" id="ssQrNote">The QR code couldn't be included in this download. The card still works — the link is in the caption.</p>
+        </div>
+
+        <div class="ss-section">
+          <h3 class="ss-label">Send to</h3>
+          <div class="ss-platforms" id="ssPlatforms"></div>
+          <p class="ss-hint" id="ssHint">Every card carries a QR code that turns <strong>scans into new users</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+<div class="sr-only" id="srAnnounce" role="status" aria-live="polite"></div>
+
+<dialog class="modal" id="videoModal" aria-labelledby="videoModalTitle">
+  <div class="modal-inner video-modal-inner">
+    <button class="modal-close" type="button" id="videoModalClose" aria-label="Close dialog">✕</button>
+    <h2 id="videoModalTitle">Your shareable video</h2>
+    <p class="video-meta" id="videoStatus">Press Record to generate a 6-second clip for TikTok, Reels or Stories.</p>
+    <div class="video-preview">
+      <canvas id="videoPreview" width="540" height="960"></canvas>
+      <div class="video-progress"><div class="video-progress-fill" id="videoProgress"></div></div>
+    </div>
+    <div class="modal-actions" style="justify-content:center">
+      <button class="btn btn-primary" type="button" id="recordVideoBtn">
+        <span aria-hidden="true">●</span> Record
+      </button>
+      <button class="btn btn-soft" type="button" id="downloadVideoBtn" disabled>
+        <span aria-hidden="true">⤓</span> Download
+      </button>
+    </div>
+  </div>
+</dialog>
+
+<script src="astro-core.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>

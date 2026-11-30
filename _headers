@@ -1,0 +1,161 @@
+# ============================================================================
+# Celestial Big Three — Cloudflare Pages custom headers
+# ============================================================================
+# Security headers apply to every response. The Content-Security-Policy allows
+# exactly the external origins this site actually uses and nothing else:
+#   - geocoding-api.open-meteo.com → Open-Meteo geocoding (fetch)
+# Fonts are self-hosted in /fonts/ (registered by fonts.css), so no font CDN is
+# listed. api.qrserver.com remains in img-src because the Share Studio draws its
+# optional QR code from that service — remove it only if you also remove the QR
+# feature (the app degrades to a plain-text link when the service is unreachable,
+# but keeping it keeps the feature working).
+# Inline styles are allowed because the markup uses style="" attributes and the
+# chart renderer injects an SVG <style> element. Scripts are 'self' only.
+#
+# Caching: HTML always revalidates so new deploys appear immediately; CSS/JS are
+# served without content hashes, so they use a conservative 1-day TTL; fonts and
+# anything under /assets/ are content-stable and get a 1-year immutable TTL.
+# ============================================================================
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://api.qrserver.com; font-src 'self'; connect-src 'self' https://geocoding-api.open-meteo.com; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# --- HTML (one path per block, per the Pages _headers format) ----------------
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/about
+  Cache-Control: public, max-age=0, must-revalidate
+
+/about.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate
+
+/privacy.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terms
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terms.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact
+  Cache-Control: public, max-age=0, must-revalidate
+
+/contact.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/donate
+  Cache-Control: public, max-age=0, must-revalidate
+
+/donate.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# --- Tool pages (HTML always revalidates) -------------------------------
+/tools/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tools/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sun-sign-calculator
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sun-sign-calculator.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/moon-sign-calculator
+  Cache-Control: public, max-age=0, must-revalidate
+
+/moon-sign-calculator.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/rising-sign-calculator
+  Cache-Control: public, max-age=0, must-revalidate
+
+/rising-sign-calculator.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/birth-chart-calculator
+  Cache-Control: public, max-age=0, must-revalidate
+
+/birth-chart-calculator.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/aspects-calculator
+  Cache-Control: public, max-age=0, must-revalidate
+
+/aspects-calculator.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/synastry-calculator
+  Cache-Control: public, max-age=0, must-revalidate
+
+/synastry-calculator.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/celebrity-match
+  Cache-Control: public, max-age=0, must-revalidate
+
+/celebrity-match.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/learn/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# --- Code & metadata (no content hashes in filenames -> 1 day) ---------------
+/styles.css
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/fonts.css
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/script.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/page.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/astro-core.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/tools.js
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=604800, must-revalidate
+
+/manifest.webmanifest
+  Content-Type: application/manifest+json
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/robots.txt
+  Cache-Control: public, max-age=86400, must-revalidate
+
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=86400, must-revalidate
+
+# --- Immutable content --------------------------------------------------------
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable

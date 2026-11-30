@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>What Is the Big Three in Astrology? Sun, Moon &amp; Rising</title>
+<meta name="description" content="The Big Three explained: how your Sun, Moon and Rising signs work together, why birth time matters, and how to calculate all three accurately for free." />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+<meta name="theme-color" content="#0A0B1C" />
+
+<!--
+  LAUNCH CHECKLIST — replace https://celestial-big-three.pages.dev/ everywhere with your real
+  domain before going live (canonical + og:url + og:image + twitter:image + JSON-LD urls;
+  also robots.txt and sitemap.xml). See README.md - "SEO configuration".
+-->
+<link rel="canonical" href="https://celestial-big-three.pages.dev/learn/big-three-explained/" />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" sizes="180x180" />
+<link rel="manifest" href="/manifest.webmanifest" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Celestial Big Three" />
+<meta property="og:title" content="What Is the Big Three in Astrology? Sun, Moon &amp; Rising" />
+<meta property="og:description" content="The Big Three explained: how your Sun, Moon and Rising signs work together, why birth time matters, and how to calculate all three accurately for free." />
+<meta property="og:url" content="https://celestial-big-three.pages.dev/learn/big-three-explained/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://celestial-big-three.pages.dev/assets/og/big-three-explained.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Guide cover: What Is the Big Three in Astrology? — Celestial Big Three" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What Is the Big Three in Astrology? Sun, Moon &amp; Rising" />
+<meta name="twitter:description" content="The Big Three explained: how your Sun, Moon and Rising signs work together, why birth time matters, and how to calculate all three accurately for free." />
+<meta name="twitter:image" content="https://celestial-big-three.pages.dev/assets/og/big-three-explained.png" />
+<meta name="twitter:image:alt" content="Guide cover: What Is the Big Three in Astrology? — Celestial Big Three" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://celestial-big-three.pages.dev/" },
+    { "@type": "ListItem", "position": 2, "name": "Learn", "item": "https://celestial-big-three.pages.dev/learn/" },
+    { "@type": "ListItem", "position": 3, "name": "What Is the Big Three in Astrology?", "item": "https://celestial-big-three.pages.dev/learn/big-three-explained/" }
+  ]
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "What Is the Big Three in Astrology? Sun, Moon & Rising",
+  "description": "The Big Three explained: how your Sun, Moon and Rising signs work together, why birth time matters, and how to calculate all three accurately for free.",
+  "image": ["https://celestial-big-three.pages.dev/assets/og/big-three-explained.png"],
+  "author": { "@type": "Person", "name": "Daniel", "url": "https://celestial-big-three.pages.dev/about", "jobTitle": "Software engineer and astrology writer" },
+  "publisher": { "@type": "Organization", "name": "Celestial Big Three", "url": "https://celestial-big-three.pages.dev/", "logo": { "@type": "ImageObject", "url": "https://celestial-big-three.pages.dev/assets/icon-512.png" } },
+  "datePublished": "2026-11-29",
+  "dateModified": "2026-11-29",
+  "mainEntityOfPage": "https://celestial-big-three.pages.dev/learn/big-three-explained/"
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the Big Three mean in astrology?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It is shorthand for the three most personal placements in a birth chart: the Sun sign (core identity), the Moon sign (emotional inner world) and the Rising sign, also called the Ascendant (first impressions and the lens the rest of the chart is read through). Together they sketch who you are, what you feel and how you come across - which is why the calculator computes all three at once."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which of the Big Three is most important?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most astrologers treat them as a team rather than a ranking. The Sun carries the core identity, the Moon explains what everything feels like from the inside, and the Rising sign sets the stage for the whole chart. Any one of them can dominate in a given chart, which is why a real calculation beats a magazine quiz."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I calculate my Big Three?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Enter your birth date, birth time and birthplace in the calculator on the home page. The date alone pins down the Sun; the time and place additionally fix the Moon and the Rising sign. Everything is computed locally in your browser - nothing is sent to a server."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does birth time matter for the Big Three?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The Moon changes signs roughly every two to two and a half days and the Ascendant roughly every two hours, so an approximate time can change both answers. The Sun is the only one of the three that your birth date alone can determine."
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="preload" href="/fonts/CormorantGaramond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/Inter-300-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/fonts.css" />
+
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">&#10022;</span>
+      <span class="brand-text">Celestial <em>Big Three</em></span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/donate">Donate</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button id="themeToggle" class="icon-btn" type="button" aria-pressed="false" aria-label="Switch to light theme">
+        <span aria-hidden="true" id="themeIcon">&#9790;</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section" style="padding-bottom:0">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a>
+      <a href="/tools/">Tools</a> <span aria-hidden="true">/</span> <span aria-current="page">What Is the Big Three</span></nav>
+      <div class="section-head" style="margin-bottom:0">
+        <p class="eyebrow">&#10022; Cornerstone guide &middot; Sun &middot; Moon &middot; Rising</p>
+        <h1>What Is the Big Three in Astrology?</h1>
+        <p class="subheading lead">
+          The Big Three - Sun, Moon and Rising - are the three placements astrologers read first, because together they sketch the shape of a whole person: identity, inner world and first impression. This guide explains what each one describes, why two of them require your exact birth time, and how to calculate all three accurately and for free.
+        </p>
+      </div>
+
+      <div class="author-experience" style="border-left: 4px solid var(--accent); padding-left: 16px; margin: 24px 0; font-style: italic; color: var(--muted);">
+        <p>I resisted the Moon sign for years - I was a "typical Capricorn" and liked it that way. Then a friend's gentle, weepy nature never matched her Leo Sun, and one calculator run revealed a Pisces Moon doing the emotional talking. That afternoon I stopped reading charts one sign at a time.</p>
+      </div>
+
+      <div class="guide-meta">
+        <span class="byline">By <strong>Daniel</strong></span>
+        <span class="dot" aria-hidden="true">&middot;</span>
+        <time datetime="2026-11-29">Published 29 November 2026</time>
+        <span class="dot" aria-hidden="true">&middot;</span>
+        <span>about 9 min read</span>
+      </div>
+
+      <div class="glass legal-card" style="margin-top:2.5rem">
+        <div class="legal-body">
+
+          <div class="takeaways">
+            <h2>Key takeaways</h2>
+            <ul>
+              <li><strong>The Big Three are the Sun, Moon and Rising signs</strong> - core identity, emotional inner world and first-impression lens.</li>
+              <li><strong>Your Sun needs only a birth date.</strong> The Moon and Rising need your birth time and place too.</li>
+              <li><strong>The Moon changes signs about every 2&ndash;2.5 days</strong> and the Ascendant roughly every two hours - guesses fail where calculations do not.</li>
+              <li><strong>The three signs are a blend, not a list.</strong> Reading them together explains why you may not "feel like" your Sun sign.</li>
+            </ul>
+          </div>
+
+          <div class="toc">
+            <h2>On this page</h2>
+            <ol>
+              <li><a href="#what-it-means">What "the Big Three" actually means</a></li>
+              <li><a href="#the-sun">The Sun: the identity you are growing into</a></li>
+              <li><a href="#the-moon">The Moon: the weather inside</a></li>
+              <li><a href="#the-rising">The Rising: the lens and the doorway</a></li>
+              <li><a href="#how-they-work-together">How the three work together</a></li>
+              <li><a href="#why-calculate">Why a calculation beats a quiz</a></li>
+              <li><a href="#calculate-yours">How to calculate your Big Three</a></li>
+              <li><a href="#myths">Three myths worth retiring</a></li>
+              <li><a href="#sources">Sources &amp; further reading</a></li>
+            </ol>
+          </div>
+
+          <h2 id="what-it-means">What "the Big Three" actually means</h2>
+          <p>
+            Ask someone their "sign" and they will give you one word. Astrology's own tradition treats that word as a starting point, not an answer. A birth chart is drawn for a specific moment at a specific place on Earth, with the zodiac - the band of twelve signs the Sun, Moon and planets appear to travel through - as its backdrop [1][2]. The Big Three are the three placements in that chart that depend most directly on <em>you</em>: your date of birth fixes the Sun, and your time and place of birth fix the Moon and the Rising sign.
+          </p>
+          <p>
+            The shorthand works because each of the three answers a different question. The Sun answers <strong>"who am I becoming?"</strong> - it represents core identity in the astrological tradition [1]. The Moon answers <strong>"what do I need to feel safe?"</strong> - instinct, comfort, the emotional inner world. The Rising sign, called the Ascendant in older texts, answers <strong>"how do I arrive in a room?"</strong> - the first impression you make and the lens the rest of the chart is read through [4].
+          </p>
+          <p>
+            None of the three is the "real you" while the others are costumes. A fairer picture: the Sun is the lead instrument, the Moon is the tuning underneath, and the Rising sign is the tone of the very first note people hear. When all three are read together - which is exactly what the phrase "Big Three" is asking you to do - the contradictions that make a person interesting stop looking like errors and start looking like design.
+          </p>
+
+          <h2 id="the-sun">The Sun: the identity you are growing into</h2>
+          <p>
+            The Sun is the only placement most people know, and it is easy to see why it became the poster child: it changes signs roughly once every thirty days, so your birth date alone pins it down. A birthday is portable knowledge - no clock, no coordinates, no calculation. The Sun's sign has therefore become astrology's public face, the one word on a mug or a dating profile.
+          </p>
+          <p>
+            In the tradition, the Sun describes the <strong>direction of growth</strong> rather than a finished personality. A Leo Sun is not "a confident person, delivered at birth"; it is an identity that matures toward warmth, authorship and generosity - and whose early attempts at expressing those qualities can look anything but confident. Framing the Sun as a destination rather than a verdict is the single most useful correction most people make to their first astrology lesson.
+          </p>
+          <p>
+            The Sun is also the least personal of the Big Three, and this is worth saying plainly: roughly one in twelve people shares your Sun sign, and about thirty days' worth of births share it each year. That is why sun-sign horoscopes feel generic - they are, by construction. The Moon and the Rising sign exist on much faster clocks, which is what makes them yours. If the Sun is the headline, the other two are the byline and the body text.
+          </p>
+
+          <h2 id="the-moon">The Moon: the weather inside</h2>
+          <p>
+            The Moon completes one lap of the zodiac in about 29.5 days - the same cycle that produces the familiar sequence of lunar phases [3]. Divide that lap by twelve signs and you get the rhythm that matters here: the Moon spends roughly <strong>two to two and a half days in each sign</strong>. In astrology it is read as instinct and emotional need - what soothes you, what destabilises you, and how you care for people when nobody is scoring the effort [1].
+          </p>
+          <p>
+            Because the Moon moves so quickly, it is the most private of the three placements. Two friends born on the same date can have different Moon signs if the Moon crossed a boundary that day - and different birth times pin down that boundary exactly. This speed is also why the Moon explains so many "but that doesn't sound like me" moments: the emotional reflexes you notice at 11 p.m. belong to the Moon, while the daytime self-presentation belongs to the Sun and Rising.
+          </p>
+          <p>
+            Reading the Moon honestly takes humility, because it describes needs rather than strengths. A Moon in a water sign may need privacy and closeness at once; a Moon in an air sign may need to talk feelings through before feeling them; a Moon in an earth sign may need routine the way other people need reassurance. None of these is better - each is a different definition of "safe". Our dedicated guide to <a href="/learn/moon-sign-meaning/">Moon sign meaning</a> goes deeper on all of this.
+          </p>
+
+          <h2 id="the-rising">The Rising: the lens and the doorway</h2>
+          <p>
+            The Rising sign is the zodiac sign on the eastern horizon at the moment you were born - a fact of geometry rather than mythology, since the Earth's rotation carries every sign across the horizon once each day [4]. That rotation is fast: each sign spends roughly <strong>two hours</strong> in the rising position, which makes the Ascendant the fastest-moving major placement in your chart. A birth twenty minutes later can change it.
+          </p>
+          <p>
+            In practice, the Rising sign is read as the lens: the outward style, the approach, the impression that arrives before your Sun or Moon has said anything at all. It is not a mask in the fake sense - think of it as the interface your inner world ships with. Two people with identical Suns and Moons but different Ascendants will still be recognisably related in temperament, and completely different in carriage, pacing and first-impression energy.
+          </p>
+          <p>
+            The Ascendant also has a structural job: in traditional chart reading it opens the first house, and the rest of the twelve houses unfold from it in order [5]. Houses attach life themes - home, partnership, vocation - to parts of the sky, and without a birth time the whole house system is unanchored. This is why astrologers keep asking for your birth time: it is not fussiness, it is the doorway [4][5].
+          </p>
+
+          <h2 id="how-they-work-together">How the three work together</h2>
+          <p>
+            The cleanest way to understand the blend is a table you can keep in your head:
+          </p>
+          <figure class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Point</th><th scope="col">What it describes</th><th scope="col">What it needs to compute</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Sun</strong></td><td>Core identity - the self you are growing into</td><td>Birth date only</td></tr>
+                <tr><td><strong>Moon</strong></td><td>Emotional inner world - instinct, comfort, needs</td><td>Date, time and place</td></tr>
+                <tr><td><strong>Rising (Ascendant)</strong></td><td>First impression - the lens the chart is read through</td><td>Time and place, strongly</td></tr>
+              </tbody>
+            </table>
+            <figcaption>The Big Three at a glance. Two of the three are personal to your moment of birth - which is why quizzes that only ask for a birthday stop at the Sun.</figcaption>
+          </figure>
+          <p>
+            A worked example shows why the combination matters more than the parts. Take a Leo Sun - the "radiant heart" of the zodiac - and pair it with a Pisces Moon: identity wants to be seen, instinct wants to hide and absorb. Give that pair a Libra Rising and the first impression becomes diplomatic and agreeable. The person you just pictured is recognisable in a way that "a Leo" never is: warm on stage, watery in private, smoothing things over in the doorway. Change any one of the three and the person changes, which is the whole argument for reading the blend [1].
+          </p>
+          <p>
+            You can go deeper on each member of the trio separately - the <a href="/learn/moon-sign-meaning/">Moon</a>, the <a href="/learn/rising-sign-meaning/">Rising sign</a> - or read our guide to <a href="/learn/sun-moon-rising-combinations/">Sun, Moon and Rising combinations</a>, which teaches a method for describing your own blend in one honest sentence.
+          </p>
+
+          <h2 id="why-calculate">Why a calculation beats a quiz</h2>
+          <p>
+            The three placements run on three different clocks, and only one of them is slow:
+          </p>
+          <figure class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Point</th><th scope="col">Roughly one sign every</th><th scope="col">Depends on birth time?</th></tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Sun</strong></td><td>~30 days</td><td>No - date is enough</td></tr>
+                <tr><td><strong>Moon</strong></td><td>~2&ndash;2.5 days</td><td>Yes - and place, for the degree</td></tr>
+                <tr><td><strong>Rising (Ascendant)</strong></td><td>~2 hours</td><td>Yes - strongly, plus the place</td></tr>
+              </tbody>
+            </table>
+            <figcaption>Speed of the Big Three. The Moon's pace is tied to its 29.5-day lap of the zodiac [3]; the Ascendant's pace comes from the Earth's daily rotation [4].</figcaption>
+          </figure>
+          <p>
+            The practical consequences are unglamorous but real. Time zones and daylight-saving rules shift what the clock said in the delivery room versus what the sky was doing. A town entered incorrectly by a hundred kilometres nudges the Ascendant. A "close enough" birth time can flip a cusp Moon into the neighbouring sign. None of this is mystical; all of it is arithmetic, which is why doing the arithmetic properly - with real astronomical routines rather than a lookup table - is the difference between your chart and anyone's chart [2].
+          </p>
+
+          <h2 id="calculate-yours">How to calculate your Big Three</h2>
+          <p>
+            You need three inputs, and the third one matters more than people expect:
+          </p>
+          <ul>
+            <li><strong>Birth date</strong> - fixes the Sun's position, and begins the search for everything else.</li>
+            <li><strong>Birth time, as exact as available</strong> - pins the Moon's degree and decides the Ascendant. "Sometime in the morning" is workable; "about 6:40 a.m." is better; "6:41 a.m." is best.</li>
+            <li><strong>Birthplace - town or city</strong> - sets the horizon and the time zone the calculation must respect.</li>
+          </ul>
+          <p>
+            Enter those into the <a href="/#calculator">calculator on the home page</a> and the three signs appear with their exact degrees, alongside the full chart wheel if you want to keep reading. Everything runs locally in your browser: the calculation uses the same astronomical routines an astrologer's software would, but no data ever leaves your device. If you are missing the birth time, do not despair - our guide on <a href="/learn/birth-time-unknown/">what your chart can still tell you without a birth time</a> covers the honest workarounds, including the noon-chart technique and bracketing.
+          </p>
+
+          <h2 id="myths">Three myths worth retiring</h2>
+          <p>
+            <strong>"I was born on the cusp, so I'm two signs."</strong> Cusp birthdays simply mean the Sun is near a boundary - the Sun occupies one exact degree at one exact moment, and only a calculation can say which side of the line it fell on. Half-and-half Sun signs are not a thing; a Sun in the last degree of Cancer is a Cancer Sun, full stop [2].
+          </p>
+          <p>
+            <strong>"My Sun sign doesn't fit me, so astrology failed."</strong> The Sun was never the whole report. The Moon and the Rising sign - the two placements a birthday quiz never asks about - are precisely the parts that explain why a "typical" description misses. The Big Three exist because one sign cannot carry a personality [1].
+          </p>
+          <p>
+            <strong>"Astronomy changed the zodiac, so my sign moved."</strong> The constellations have drifted against the seasons over millennia - precession is real and measurable - but the tropical zodiac used in Western astrology is anchored to the seasons, not the constellations, so your sign stays where it was. Our guide on <a href="/learn/tropical-vs-sidereal/">tropical versus sidereal</a> untangles this properly if the headlines have been bothering you.
+          </p>
+
+          <h2 id="sources">Sources &amp; further reading</h2>
+          <p class="article-note">
+            Sources are referenced for astronomical and historical context. Interpretive astrology content in this guide reflects standard astrological tradition, not scientific findings.
+          </p>
+          <ol class="cite-list">
+            <li>Astrology - Encyclopaedia Britannica. <a href="https://www.britannica.com/topic/astrology" target="_blank" rel="noopener">britannica.com/topic/astrology</a></li>
+            <li>Zodiac - Encyclopaedia Britannica. <a href="https://www.britannica.com/topic/zodiac" target="_blank" rel="noopener">britannica.com/topic/zodiac</a></li>
+            <li>Moon Phases - NASA Science. <a href="https://science.nasa.gov/moon/moon-phases/" target="_blank" rel="noopener">science.nasa.gov/moon/moon-phases</a></li>
+            <li>Ascendant - Wikipedia. <a href="https://en.wikipedia.org/wiki/Ascendant" target="_blank" rel="noopener">en.wikipedia.org/wiki/Ascendant</a></li>
+            <li>House (astrology) - Wikipedia. <a href="https://en.wikipedia.org/wiki/House_(astrology)" target="_blank" rel="noopener">en.wikipedia.org/wiki/House_(astrology)</a></li>
+          </ol>
+
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>What is the Big Three? Your questions answered</h2>
+      </div>
+      <div class="accordion" id="faqAccordion">
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="bte1" id="bte1btn">
+            <span>What does the Big Three mean in astrology?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="bte1" role="region" aria-labelledby="bte1btn" hidden>
+            <p>It is shorthand for the three most personal placements in a birth chart: the Sun sign (core identity), the Moon sign (emotional inner world) and the Rising sign, also called the Ascendant (first impressions and the lens the rest of the chart is read through). Together they sketch who you are, what you feel and how you come across - which is why the calculator computes all three at once.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="bte2" id="bte2btn">
+            <span>Which of the Big Three is most important?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="bte2" role="region" aria-labelledby="bte2btn" hidden>
+            <p>Most astrologers treat them as a team rather than a ranking. The Sun carries the core identity, the Moon explains what everything feels like from the inside, and the Rising sign sets the stage for the whole chart. Any one of them can dominate in a given chart, which is why a real calculation beats a magazine quiz.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="bte3" id="bte3btn">
+            <span>How do I calculate my Big Three?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="bte3" role="region" aria-labelledby="bte3btn" hidden>
+            <p>Enter your birth date, birth time and birthplace in the calculator on the home page. The date alone pins down the Sun; the time and place additionally fix the Moon and the Rising sign. Everything is computed locally in your browser - nothing is sent to a server.</p>
+          </div>
+        </div>
+        <div class="acc-item">
+          <h3><button class="acc-trigger" type="button" aria-expanded="false" aria-controls="bte4" id="bte4btn">
+            <span>Why does birth time matter for the Big Three?</span><span class="acc-icon" aria-hidden="true">+</span></button></h3>
+          <div class="acc-panel" id="bte4" role="region" aria-labelledby="bte4btn" hidden>
+            <p>The Moon changes signs roughly every two to two and a half days and the Ascendant roughly every two hours, so an approximate time can change both answers. The Sun is the only one of the three that your birth date alone can determine.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="author-bio" style="background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin: 40px 0; display: flex; gap: 20px; align-items: center;">
+        <img src="/images/author-daniel.jpg" alt="Daniel — creator of Celestial Big Three" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent);">
+        <div>
+          <h4 style="margin: 0 0 8px 0; font-size: 1.1rem; color: var(--fg);">About the Author: Daniel</h4>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.5;">
+            Daniel is a software engineer, long-time student of astrology, and the creator of Celestial Big Three. He spent eight years writing chart-calculation code before launching this platform to fix a problem he kept seeing: most astrology tools either guess your placements from a sun-sign table or bury the real math behind a paywall. When he is not debugging ephemeris code, he is usually reading synastry charts for friends. Every guide on this site is written around the same calculations the calculator actually runs - nothing here is outsourced or borrowed.
+          </p>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top:clamp(2.5rem,5vw,3.5rem);margin-bottom:1.5rem">
+        <h2>Keep exploring</h2>
+      </div>
+      <div class="contact-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1rem;margin-top:0">
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#9789;</span>
+          <h2>The Moon sign, in depth</h2>
+          <p>Instinct, comfort and the emotional inner world - the placement a birthday quiz never asks about.</p>
+          <a class="btn btn-ghost" href="/learn/moon-sign-meaning/">Read the Moon guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#8599;</span>
+          <h2>The Rising sign, in depth</h2>
+          <p>The lens everything passes through - and why astrologers keep asking for your exact birth time.</p>
+          <a class="btn btn-ghost" href="/learn/rising-sign-meaning/">Read the Rising guide</a>
+        </article>
+        <article class="glass contact-card">
+          <span class="edu-icon" aria-hidden="true">&#10022;</span>
+          <h2>Find yours exactly</h2>
+          <p>The calculator computes all three placements - plus the full chart wheel - privately in your browser.</p>
+          <a class="btn btn-primary" style="margin-top:.9rem" href="/#calculator"><span aria-hidden="true">&#10022;</span> Calculate your Big Three</a>
+        </article>
+      </div>
+
+      <div class="pager">
+        <a href="/learn/">
+          <span class="pager-label">&larr; Browse all guides</span>
+          <span class="pager-title">All guides in the library</span>
+        </a>
+        <a href="/learn/moon-sign-meaning/" class="next">
+          <span class="pager-label">Next guide &rarr;</span>
+          <span class="pager-title">Moon Sign Meaning: Your Emotional Inner World</span>
+        </a>
+      </div>
+
+      <div class="glass cta-band" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <h2>Read it, then compute it</h2>
+        <p>Every placement this guide describes is one the calculator shows exactly - Sun, Moon, Rising and the full natal chart, computed privately in your browser.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/#calculator"><span aria-hidden="true">&#10022;</span> Open the calculator</a>
+          <a class="btn btn-ghost" href="/learn/"><span aria-hidden="true">&#9733;</span> Back to Learn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand"><span aria-hidden="true">&#10022;</span> Celestial Big Three</p>
+    <nav class="footer-nav" aria-label="Footer navigation">
+      <a href="/">Calculator</a>
+      <a href="/learn/" aria-current="page">Learn</a>
+      <a href="/about">About</a>
+      <a href="/donate">Donate</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/contact">Contact</a>
+    </nav>
+    <nav class="footer-tools" aria-label="Free astrology tools">
+      <span class="ft-label">Free tools</span>
+      <a href="/tools/">All Tools</a>
+      <a href="/sun-sign-calculator">Sun Sign</a>
+      <a href="/moon-sign-calculator">Moon Sign</a>
+      <a href="/rising-sign-calculator">Rising Sign</a>
+      <a href="/birth-chart-calculator">Birth Chart</a>
+      <a href="/aspects-calculator">Aspects</a>
+      <a href="/synastry-calculator">Synastry</a>
+      <a href="/celebrity-match">Celebrity Match</a>
+    </nav>
+
+    <p class="footer-note">Astrology content on this site is offered for entertainment and self-reflection. It is not scientifically validated and should not be used for medical, legal or financial decisions.</p>
+  </div>
+</footer>
+
+<script src="/page.js" defer></script>
+</body>
+</html>
